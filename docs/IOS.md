@@ -1,7 +1,8 @@
 # Gryff on an iPhone
 
 Do this on the Mac. The app has no native plugins, so there is no CocoaPods step.
-The iOS version was prepared on Windows and has **not been built yet**. Step 4 is the first real test.
+The iOS version was prepared on Windows. GitHub builds it on a Mac after every push, without signing
+([results](https://github.com/dmitryschab/Gryff/actions)). It has **not run on an iPhone or simulator yet**: step 3 is the first time.
 
 ## 1. Tools (once)
 
