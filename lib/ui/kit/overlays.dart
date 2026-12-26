@@ -339,11 +339,13 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
   }
 }
 
-/// Where a widget is on the screen, for [FlyingPlate.launch].
+/// Where a widget is in the app, for [FlyingPlate.launch]. Counted from the
+/// overlay the plate flies in, so the zoom of the app does not matter.
 Rect? globalRectOf(BuildContext context) {
   final box = context.findRenderObject();
   if (box is! RenderBox || !box.hasSize || !box.attached) return null;
-  return box.localToGlobal(Offset.zero) & box.size;
+  final overlay = Overlay.of(context, rootOverlay: true).context.findRenderObject();
+  return box.localToGlobal(Offset.zero, ancestor: overlay) & box.size;
 }
 
 /// A plate that rolls from its place into the basket bar.
@@ -368,12 +370,8 @@ class FlyingPlate extends StatelessWidget {
     if (MediaQuery.disableAnimationsOf(context)) return;
     final overlay = Overlay.of(context, rootOverlay: true);
     final controller = AnimationController(vsync: overlay, duration: duration);
-    // The overlay does not have to start at the corner of the screen.
-    final box = overlay.context.findRenderObject()! as RenderBox;
-    final shift = -box.localToGlobal(Offset.zero);
     final entry = OverlayEntry(
-      builder: (_) =>
-          FlyingPlate._(controller, image, from.shift(shift), to.shift(shift)),
+      builder: (_) => FlyingPlate._(controller, image, from, to),
     );
     overlay.insert(entry);
     try {

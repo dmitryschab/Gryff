@@ -26,6 +26,9 @@ void _keepPhonesUpright() {
   }
 }
 
+/// How large the whole interface is drawn. 1 is the size in docs/DESIGN.md.
+const appZoom = 0.8;
+
 class GryffApp extends StatelessWidget {
   const GryffApp({super.key, required this.store});
 
@@ -45,7 +48,10 @@ class GryffApp extends StatelessWidget {
             return MediaQuery(
               // iPhones say "reduce motion" in a flag of its own.
               data: media.copyWith(disableAnimations: media.disableAnimations || media.reduceMotion),
-              child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.5, child: child!),
+              child: MediaQuery.withClampedTextScaling(
+                maxScaleFactor: 1.5,
+                child: Zoomed(zoom: appZoom, child: child!),
+              ),
             );
           },
           home: const AppShell(),

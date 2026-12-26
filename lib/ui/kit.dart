@@ -17,4 +17,5 @@ export 'kit/raeppli_burst.dart';
 export 'kit/rows.dart';
 export 'kit/surfaces.dart';
 export 'kit/tap.dart';
+export 'kit/zoomed.dart';
 export 'theme.dart';
