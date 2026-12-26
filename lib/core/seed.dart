@@ -61,8 +61,9 @@ abstract final class Seed {
     'Jan R.',
   ];
 
-  static const kitchenNotes = ['', '', '', 'No wasabi, please', 'Extra napkins', ''];
-  static const courierNotes = ['', '', 'Ring twice', 'Second courtyard', 'Please call, the bell is broken', ''];
+  /// What customers write, in the language they write it in.
+  static const kitchenNotes = ['', '', '', 'Bitte ohne Sesam', 'Extra napkins, please', ''];
+  static const courierNotes = ['', '', 'Bitte zweimal klingeln', 'Second courtyard', 'Bitte anrufen, Klingel defekt', ''];
 
   /// Made-up delivery companies. A restaurant books the company, not a driver.
   static const partners = [
@@ -90,7 +91,7 @@ abstract final class Seed {
     _driver('citycars', 'p-arben', 'Arben', Vehicle.car, 47.5650, 7.5740, 0xFFF7C548, 312, now),
     _driver('citycars', 'p-selin', 'Selin', Vehicle.car, 47.5689, 7.5968, 0xFFCDB7FF, 188, now),
     _driver('citycars', 'p-marco', 'Marco', Vehicle.car, 47.5478, 7.5880, 0xFF9BE3E6, 241, now),
-    _driver('citycars', 'p-elena', 'Elena', Vehicle.car, 47.5560, 7.6060, 0xFFFFC49B, 96, now),
+    _driver('citycars', 'p-elena', 'Elena', Vehicle.car, 47.5537, 7.6042, 0xFFFFC49B, 96, now),
     _driver('citycars', 'p-yusuf', 'Yusuf', Vehicle.car, 47.5590, 7.5690, 0xFFA8E6CF, 154, now),
     _driver('citycars', 'p-nadia', 'Nadia', Vehicle.car, 47.5735, 7.5890, 0xFFFF9C8A, 77, now, online: false),
     _driver('rhyvelo', 'p-timo', 'Timo', Vehicle.ebike, 47.5612, 7.5925, 0xFFC5DB7A, 420, now),
