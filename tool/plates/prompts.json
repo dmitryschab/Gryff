@@ -1,0 +1,704 @@
+{
+ "kiatoria_burger_lachs_mango": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round plate with a deep cobalt blue glaze",
+  "dish": "One round sushi burger cut in half with cut faces up, white rice and dark nori outside, orange salmon, yellow mango, avocado and cream cheese inside"
+ },
+ "kiatoria_burger_garnelen": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round matt white plate with a thin black rim",
+  "dish": "One round sushi burger cut in half with cut faces up, rice and nori outside, golden fried prawns, cucumber, avocado and cream cheese, yellow mango sauce"
+ },
+ "kiatoria_burger_vegi": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round plate with a dark moss green glaze",
+  "dish": "One round sushi burger cut in half with cut faces up, rice and nori outside, red and yellow pepper, tomato, purple cabbage, yellow radish and cucumber"
+ },
+ "kiatoria_burger_black": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round matt white plate with a thin black rim",
+  "dish": "One very large round sushi burger seen from above, almost as wide as the plate, a thick disc of white rice wrapped in dark nori, covered with slices of flamed salmon, two golden tempura prawns, thin zigzags of yellow mango sauce, micro greens and small flecks of gold leaf"
+ },
+ "kiatoria_burger_mini_combo": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round plate with a deep cobalt blue glaze",
+  "dish": "Three large round sushi burgers close together filling the plate, each a disc of white rice wrapped in dark nori, one topped only with orange salmon and yellow mango, one topped only with white and red crab stick and green cucumber slices, one topped only with dark red tuna and yellow pickled radish sticks"
+ },
+ "kiatoria_philadelphia_classic": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round plate with a deep cobalt blue glaze",
+  "dish": "Exactly eight very large sushi roll pieces side by side in a tight ring, each wrapped in glossy orange salmon with fine white lines, white rice, cream cheese and green cucumber in the centre"
+ },
+ "kiatoria_crazy_salmon": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round plate with a dark moss green glaze",
+  "dish": "Eight sushi roll pieces in a neat ring, rice outside, salmon and avocado inside, topped with chopped salmon and an orange spicy sauce"
+ },
+ "kiatoria_bali": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round matt white plate with a thin black rim",
+  "dish": "Exactly eight very large sushi roll pieces lying in two rows of four, cut faces up, showing white rice, dark nori, pink prawn and orange salmon in the centre, each piece topped with a small slice of bright yellow mango"
+ },
+ "kiatoria_california": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round matt white plate with a thin black rim",
+  "dish": "Exactly eight very large inside-out sushi roll pieces in a tight ring, sides covered in bright orange tobiko, cut faces up showing white crab stick with a red edge, green avocado, cucumber and yellow omelette, no salmon and no tuna"
+ },
+ "kiatoria_philadelphia_gold": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round matt black stoneware plate",
+  "dish": "Exactly eight very large sushi roll pieces in a tight ring, each wrapped in orange salmon and green avocado slices, with a spoonful of shiny bright orange tobiko on top"
+ },
+ "kiatoria_furay": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round plate with a dark moss green glaze",
+  "dish": "Exactly eight very large fried sushi roll pieces in a tight ring, golden crumb coating outside, cut faces up showing rice, nori, salmon, yellow omelette and avocado, thin stripes of brown and orange sauce and crisp fried onions on top"
+ },
+ "kiatoria_rosada": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round matt black stoneware plate",
+  "dish": "Exactly eight very large baked sushi roll pieces close together, every piece covered with a cap of melted golden cheese with brown spots, white rice at the sides, a small dot of bright orange tobiko on each"
+ },
+ "kiatoria_maki_lachs": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round matt white plate with a thin black rim",
+  "dish": "Exactly six large round maki rolls, three in front and three behind, each a disc with a dark nori edge, white rice and one square piece of orange salmon in the centre, nothing else inside, a small ball of green wasabi and a few slices of pink ginger beside them"
+ },
+ "kiatoria_bowl_lachs": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "wide round bowl with a deep cobalt blue glaze",
+  "dish": "Round bowl with sections of orange salmon cubes, avocado slices, edamame, cucumber, yellow radish, purple cabbage, tomato and red pepper over rice, sesame seeds"
+ },
+ "kiatoria_bowl_vegi": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "wide round matt white bowl with a thin black rim",
+  "dish": "Round bowl filled to the edge with neat sections: iceberg lettuce, sliced avocado, green edamame, cucumber slices, bright yellow pickled radish cut into thin sticks, shredded purple cabbage, tomato wedges, red pepper strips and small dots of cream cheese on rice, sesame seeds"
+ },
+ "kiatoria_egg_burger": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round plate with a deep cobalt blue glaze",
+  "dish": "Large open double smash burger seen from straight above, a fried egg with a bright yellow yolk on top of melted orange cheddar, two browned beef patties, avocado slices and tomato, the shiny bun lid lying beside it, a big heap of golden fries next to it, everything lies well inside the rim"
+ },
+ "kiatoria_miso_soup": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round black lacquer bowl",
+  "dish": "Round bowl of cloudy golden miso soup with small white tofu cubes, dark green wakame and sliced brown shiitake mushrooms"
+ },
+ "kiatoria_caesar_chicken": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round plate with a deep cobalt blue glaze",
+  "dish": "Romaine lettuce with sliced grilled chicken, golden croutons, halved cherry tomatoes, parmesan shavings and creamy pale dressing"
+ },
+ "kiatoria_edamame_salt": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round matt white plate with a thin black rim",
+  "dish": "A generous heap of bright green steamed edamame pods, a few opened to show the beans, sprinkled with coarse white sea salt flakes"
+ },
+ "kiatoria_basket": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round matt black stoneware plate",
+  "dish": "Mixed fried food in four groups: exactly three round golden breaded chicken nuggets, exactly three tempura prawns with pink tails, exactly three fried squid rings, and a heap of thick country fries with skin, everything lies inside the rim"
+ },
+ "kiatoria_set_kirill": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round matt black stoneware plate",
+  "dish": "Large sushi platter filled to the edge with thirty-two pieces in four tidy groups: rolls wrapped in orange salmon, rolls topped with prawn and yellow mango, rolls with red and white surimi and sesame, and small dark nori maki with green avocado"
+ },
+ "kiatoria_sweet_roll": {
+  "restaurant": "Kiatoria",
+  "color": "#FF9C8A",
+  "plate": "round plate with a deep cobalt blue glaze",
+  "dish": "Exactly eight large sweet sushi roll pieces in a tight ring, cut faces up, each a round of white rice around white sweet cream cheese and a yellow slice of banana, thin dark chocolate sauce stripes drizzled across"
+ },
+ "buns_rhy_smash": {
+  "restaurant": "Buns am Rhy",
+  "color": "#F7C548",
+  "plate": "round plate with deep cobalt blue glaze and a thin unglazed rim",
+  "dish": "Smash burger seen from above, glossy golden sesame bun slightly pushed aside, showing crisp-edged beef patty, melted orange cheddar, pickle slices and white onion"
+ },
+ "buns_classic": {
+  "restaurant": "Buns am Rhy",
+  "color": "#F7C548",
+  "plate": "round matt white stoneware plate with a fine dark blue rim",
+  "dish": "Open burger with the golden bun lid resting beside it, green lettuce, two tomato slices, red onion rings and a browned beef patty"
+ },
+ "buns_alp": {
+  "restaurant": "Buns am Rhy",
+  "color": "#F7C548",
+  "plate": "round plate with deep cobalt blue glaze and a thin unglazed rim",
+  "dish": "Large open burger filling the plate, seen from straight above, beef patty under melted pale Gruyère cheese and dark caramelised onions, two crossed strips of crisp bacon on top, golden bun lid lying beside it"
+ },
+ "buns_chicken": {
+  "restaurant": "Buns am Rhy",
+  "color": "#F7C548",
+  "plate": "round matt white stoneware plate with a fine dark blue rim",
+  "dish": "Large open burger seen from straight above, a craggy golden fried chicken fillet lying on purple cabbage slaw, four green pickle slices and drops of orange chilli mayonnaise on top, the golden brioche bun lid lying flat beside it"
+ },
+ "buns_mushroom": {
+  "restaurant": "Buns am Rhy",
+  "color": "#F7C548",
+  "plate": "round dark bottle-green ceramic plate, the whole plate is green",
+  "dish": "Large open vegetarian burger seen from straight above, one large roasted portobello mushroom with melted cheese on fresh green rocket leaves, a drizzle of pale garlic sauce, sesame bun lid lying flat beside it"
+ },
+ "buns_fries": {
+  "restaurant": "Buns am Rhy",
+  "color": "#F7C548",
+  "plate": "round matt white stoneware plate with a fine dark blue rim",
+  "dish": "A generous heap of golden skin-on potato fries scattered evenly, coarse salt flakes, one small round dish of red ketchup in the middle"
+ },
+ "buns_fries_loaded": {
+  "restaurant": "Buns am Rhy",
+  "color": "#F7C548",
+  "plate": "round plate with deep cobalt blue glaze and a thin unglazed rim",
+  "dish": "Golden fries covered with streaks of orange cheddar sauce, small crisp bacon bits, green spring onion rings and red pickled chilli slices"
+ },
+ "soi_som_tam": {
+  "restaurant": "Soi 061",
+  "color": "#FFB3CC",
+  "plate": "round plate with a glossy jade green glaze",
+  "dish": "Shredded pale green papaya salad with halved cherry tomatoes, long beans, crushed peanuts, tiny dried prawns, red chilli and a lime wedge"
+ },
+ "soi_satay": {
+  "restaurant": "Soi 061",
+  "color": "#FFB3CC",
+  "plate": "round dark navy blue plate with a fine crackle glaze",
+  "dish": "Five short pieces of golden grilled chicken satay on tiny thin bamboo sticks, arranged like a fan and lying completely inside the plate, a small round dish of thick brown peanut sauce, cucumber relish with red onion and coriander"
+ },
+ "soi_pad_thai": {
+  "restaurant": "Soi 061",
+  "color": "#FFB3CC",
+  "plate": "round dark navy blue plate with a fine crackle glaze",
+  "dish": "Glossy orange-brown rice noodles with pink prawns, egg strips, bean sprouts, garlic chives, crushed peanuts and a lime wedge"
+ },
+ "soi_krapao": {
+  "restaurant": "Soi 061",
+  "color": "#FFB3CC",
+  "plate": "round plate with a glossy jade green glaze",
+  "dish": "White jasmine rice beside dark stir-fried minced beef with holy basil leaves and red chilli, crispy fried egg on top"
+ },
+ "soi_green_curry": {
+  "restaurant": "Soi 061",
+  "color": "#FFB3CC",
+  "plate": "round white bowl with a blue brushstroke rim",
+  "dish": "Round bowl of pale green coconut curry with tofu cubes, green Thai aubergine halves, bamboo strips, basil leaves and red chilli slices"
+ },
+ "soi_massaman": {
+  "restaurant": "Soi 061",
+  "color": "#FFB3CC",
+  "plate": "round dark navy blue bowl",
+  "dish": "Round bowl of rich brown massaman curry with tender beef chunks, potato pieces, whole peanuts, onion petals and a cinnamon stick"
+ },
+ "soi_mango_rice": {
+  "restaurant": "Soi 061",
+  "color": "#FFB3CC",
+  "plate": "round plate with a glossy jade green glaze",
+  "dish": "Sliced ripe yellow mango fanned beside a round mound of white sticky rice, glossy coconut cream, toasted yellow mung beans and mint"
+ },
+ "forno_margherita": {
+  "restaurant": "Forno Dodici",
+  "color": "#FF7A5C",
+  "plate": "round warm white plate with a slightly uneven handmade rim",
+  "dish": "Whole Neapolitan pizza with puffy charred crust, bright red tomato sauce, melted white mozzarella pools and five fresh green basil leaves"
+ },
+ "forno_diavola": {
+  "restaurant": "Forno Dodici",
+  "color": "#FF7A5C",
+  "plate": "round matt charcoal black stoneware plate",
+  "dish": "Whole pizza with blistered crust, red tomato sauce, melted mozzarella, overlapping round slices of spicy salami and small bright red nduja spots"
+ },
+ "forno_napoli": {
+  "restaurant": "Forno Dodici",
+  "color": "#FF7A5C",
+  "plate": "round warm white plate with a slightly uneven handmade rim",
+  "dish": "Whole pizza with charred puffy crust, bright red tomato sauce, a star of small thin reddish-brown salted anchovy fillets shining with oil, green capers, melted mozzarella spots and dried oregano"
+ },
+ "forno_mortadella": {
+  "restaurant": "Forno Dodici",
+  "color": "#FF7A5C",
+  "plate": "round matt charcoal black stoneware plate",
+  "dish": "White pizza without any tomato, pale melted mozzarella base, wide thin folded slices of smooth pale pink mortadella with small white fat dots, torn creamy burrata in the centre and crushed green pistachios, charred puffy crust"
+ },
+ "forno_ortolana": {
+  "restaurant": "Forno Dodici",
+  "color": "#FF7A5C",
+  "plate": "round warm white plate with a slightly uneven handmade rim",
+  "dish": "White pizza without any tomato sauce, pale melted golden cheese base, grilled green courgette ribbons, dark aubergine slices, red and yellow pepper strips, charred puffy crust"
+ },
+ "forno_patate": {
+  "restaurant": "Forno Dodici",
+  "color": "#FF7A5C",
+  "plate": "round matt charcoal black stoneware plate",
+  "dish": "White pizza without any tomato sauce, pale melted mozzarella base covered with many paper-thin overlapping golden potato slices, crumbled browned sausage and green rosemary needles, charred puffy crust"
+ },
+ "forno_tiramisu": {
+  "restaurant": "Forno Dodici",
+  "color": "#FF7A5C",
+  "plate": "small-rimmed round plate with a pale sky blue glaze",
+  "dish": "One generous round-edged portion of tiramisu seen from above, thick cocoa powder surface, a creamy layered edge visible, two coffee beans beside it"
+ },
+ "pho_summer_rolls": {
+  "restaurant": "Pho Feld",
+  "color": "#A8E6CF",
+  "plate": "round plate with a soft dusty pink glaze",
+  "dish": "Four plump fresh rice paper rolls lying side by side, translucent smooth wrapper, a row of pink prawn halves, green mint leaves and white noodles showing through the paper, one small round dish of brown peanut sauce with crushed peanuts next to them"
+ },
+ "pho_nem": {
+  "restaurant": "Pho Feld",
+  "color": "#A8E6CF",
+  "plate": "round indigo blue plate with fine brush lines at the rim",
+  "dish": "Three crisp golden brown blistered fried spring rolls side by side, beside them green lettuce leaves, mint sprigs and a small round dish of clear dipping sauce with red chilli"
+ },
+ "pho_pho_bo": {
+  "restaurant": "Pho Feld",
+  "color": "#A8E6CF",
+  "plate": "wide round bowl, indigo blue outside, white inside with a thin blue rim",
+  "dish": "Round bowl of clear amber beef broth with white rice noodles, thin pink and brown beef slices, spring onion rings, Thai basil, bean sprouts and lime"
+ },
+ "pho_pho_ga": {
+  "restaurant": "Pho Feld",
+  "color": "#A8E6CF",
+  "plate": "wide round bowl with a dusty pink glaze",
+  "dish": "Round bowl of clear golden chicken broth, white rice noodles, sliced poached chicken breast, coriander leaves, thin onion rings and a lime wedge"
+ },
+ "pho_pho_chay": {
+  "restaurant": "Pho Feld",
+  "color": "#A8E6CF",
+  "plate": "wide round bowl, indigo blue outside, white inside with a thin blue rim",
+  "dish": "Round bowl of dark clear mushroom broth, white rice noodles, golden tofu cubes, halved green pak choi, shiitake slices and red chilli rings"
+ },
+ "pho_bun_cha": {
+  "restaurant": "Pho Feld",
+  "color": "#A8E6CF",
+  "plate": "wide round bowl with a dusty pink glaze",
+  "dish": "Round bowl with a nest of white rice noodles, small charred pork patties, shredded carrots, cucumber, lettuce, mint and crushed peanuts in separate sections"
+ },
+ "pho_banh_mi": {
+  "restaurant": "Pho Feld",
+  "color": "#A8E6CF",
+  "plate": "round indigo blue plate with fine brush lines at the rim",
+  "dish": "One crusty golden baguette sandwich cut in two short halves lying side by side, generously filled, grilled chicken strips, a tangle of finely shredded orange carrot and white radish pickles, cucumber sticks, coriander sprigs and red chilli slices bursting out of the open top"
+ },
+ "curry_samosa": {
+  "restaurant": "Curry Kontor",
+  "color": "#CDB7FF",
+  "plate": "round hammered brass thali plate with a low rim",
+  "dish": "Two golden triangular samosas with blistered pastry, a small round dish of dark brown tamarind chutney, a few coriander leaves and red onion rings"
+ },
+ "curry_butter_chicken": {
+  "restaurant": "Curry Kontor",
+  "color": "#CDB7FF",
+  "plate": "round midnight blue glazed bowl with a slim gold-brown rim",
+  "dish": "Tender chicken pieces in smooth orange tomato butter sauce filling a round bowl, a thin swirl of cream, dried fenugreek leaves and fresh coriander"
+ },
+ "curry_lamb": {
+  "restaurant": "Curry Kontor",
+  "color": "#CDB7FF",
+  "plate": "round cream-white stoneware bowl with a speckled glaze",
+  "dish": "Lamb rogan josh filling a round bowl to the rim, large boneless tender chunks of braised lamb in thick glossy deep red-brown curry sauce, thin ginger strips and green coriander leaves on top"
+ },
+ "curry_palak": {
+  "restaurant": "Curry Kontor",
+  "color": "#CDB7FF",
+  "plate": "round cream-white stoneware bowl with a speckled glaze",
+  "dish": "Browned white paneer cubes in thick bright green spinach sauce in a round bowl, toasted cumin seeds, a little cream and one red chilli slice"
+ },
+ "curry_chana": {
+  "restaurant": "Curry Kontor",
+  "color": "#CDB7FF",
+  "plate": "round midnight blue glazed bowl with a slim gold-brown rim",
+  "dish": "Chana masala filling a round bowl, many smooth round whole chickpeas in thick chunky red-brown tomato masala sauce, julienned ginger, chopped coriander and a small lime wedge"
+ },
+ "curry_prawn": {
+  "restaurant": "Curry Kontor",
+  "color": "#CDB7FF",
+  "plate": "round midnight blue glazed bowl with a slim gold-brown rim",
+  "dish": "Pink curled prawns in golden yellow coconut curry in a round bowl, dark green curry leaves, black mustard seeds and thin red chilli rings"
+ },
+ "curry_garlic_naan": {
+  "restaurant": "Curry Kontor",
+  "color": "#CDB7FF",
+  "plate": "round hammered brass thali plate with a low rim",
+  "dish": "One soft naan flatbread with charred bubbles nearly filling the round plate, shiny melted garlic butter, chopped coriander"
+ },
+ "roesti_rebell": {
+  "restaurant": "Rösti Rebell",
+  "color": "#FFE08A",
+  "plate": "round plate with a cornflower blue glaze and a white rim",
+  "dish": "Large round crisp golden brown rösti pancake made of coarsely shredded fried potato strands with a ragged crunchy edge, topped with melted raclette cheese, crisp bacon strips, sliced pickles and one sunny-side-up egg with bright yolk"
+ },
+ "roesti_alpen": {
+  "restaurant": "Rösti Rebell",
+  "color": "#FFE08A",
+  "plate": "round plate with a dark forest green glaze",
+  "dish": "Round golden brown rösti with a ladle of creamy sliced mushrooms in the middle, fresh thyme sprigs and chopped chives"
+ },
+ "roesti_lachs": {
+  "restaurant": "Rösti Rebell",
+  "color": "#FFE08A",
+  "plate": "round plate with a cornflower blue glaze and a white rim",
+  "dish": "One large round crisp golden brown rösti pancake made of coarsely shredded fried potato strands with a ragged crunchy edge, loosely folded slices of orange smoked salmon on top, a spoonful of white horseradish cream, dill sprigs and a lemon wedge"
+ },
+ "roesti_geschnetzeltes": {
+  "restaurant": "Rösti Rebell",
+  "color": "#FFE08A",
+  "plate": "round cream-white farmhouse plate with a thin red line at the rim",
+  "dish": "Tender strips of veal and sliced mushrooms in a generous pale cream sauce with chopped parsley on one half, on the other half a large piece of crisp golden brown rösti made of coarsely shredded fried potato strands"
+ },
+ "roesti_aelpler": {
+  "restaurant": "Rösti Rebell",
+  "color": "#FFE08A",
+  "plate": "round plate with a dark forest green glaze",
+  "dish": "Creamy short macaroni with potato cubes and melted cheese, dark crisp fried onions on top, small round dish of pale apple sauce"
+ },
+ "roesti_hacktaetschli": {
+  "restaurant": "Rösti Rebell",
+  "color": "#FFE08A",
+  "plate": "round cream-white farmhouse plate with a thin red line at the rim",
+  "dish": "Three juicy browned round meat patties, a big mound of smooth yellow mashed potatoes with a pool of glossy brown gravy in the middle, glazed round orange carrot slices and chopped parsley"
+ },
+ "roesti_salat": {
+  "restaurant": "Rösti Rebell",
+  "color": "#FFE08A",
+  "plate": "round plate with a cornflower blue glaze and a white rim",
+  "dish": "Big heap of lamb's lettuce, many small dark green rosettes with rounded spoon-shaped leaves, chopped white and yellow boiled egg, small golden bread croutons and a light creamy dressing"
+ },
+ "bowl_salmon": {
+  "restaurant": "Bowl und Bebbi",
+  "color": "#9BE3E6",
+  "plate": "wide round bowl with a warm coral red glaze",
+  "dish": "Round poke bowl with orange salmon cubes, fanned avocado, green edamame, cucumber slices, pink radish and white rice, black sesame seeds on top"
+ },
+ "bowl_tuna": {
+  "restaurant": "Bowl und Bebbi",
+  "color": "#9BE3E6",
+  "plate": "wide round matt white bowl with tiny dark speckles",
+  "dish": "Round poke bowl in neat sections with smooth glossy cubes of fresh ruby red sashimi tuna, bright green wakame seaweed salad, thin pink radish slices, cucumber, spring onions and white rice, sesame seeds"
+ },
+ "bowl_tofu": {
+  "restaurant": "Bowl und Bebbi",
+  "color": "#9BE3E6",
+  "plate": "wide round bowl with a warm coral red glaze",
+  "dish": "Round bowl with golden crisp tofu cubes, yellow mango cubes, shredded purple cabbage, edamame, crushed peanuts and coriander arranged in sections over rice"
+ },
+ "bowl_chicken": {
+  "restaurant": "Bowl und Bebbi",
+  "color": "#9BE3E6",
+  "plate": "wide round matt white bowl with tiny dark speckles",
+  "dish": "Round bowl with sliced roast chicken breast, pearl barley, roasted orange carrots, green lamb lettuce, chopped hazelnuts and a drizzle of mustard dressing"
+ },
+ "bowl_falafel": {
+  "restaurant": "Bowl und Bebbi",
+  "color": "#9BE3E6",
+  "plate": "wide round bowl with a warm coral red glaze",
+  "dish": "Round bowl with brown falafel balls, bright pink beetroot hummus, white quinoa, cucumber, pickled red onion rings, green leaves and sesame seeds"
+ },
+ "bowl_feta": {
+  "restaurant": "Bowl und Bebbi",
+  "color": "#9BE3E6",
+  "plate": "wide round matt white bowl with tiny dark speckles",
+  "dish": "Round bowl with green lentils, roasted orange pumpkin wedges, crumbled white feta, walnut halves, rocket and pomegranate seeds"
+ },
+ "bowl_acai": {
+  "restaurant": "Bowl und Bebbi",
+  "color": "#9BE3E6",
+  "plate": "wide round matt white bowl with tiny dark speckles",
+  "dish": "Round bowl of smooth deep purple açaí topped with neat rows of banana slices, blueberries, halved strawberries, golden granola and coconut flakes"
+ },
+ "taco_pastor": {
+  "restaurant": "Taco Dreiland",
+  "color": "#FFC49B",
+  "plate": "round plate with an ultramarine blue glaze",
+  "dish": "Three open corn tacos arranged in a circle, red marinated pork, small yellow pineapple cubes, white onion, coriander and a lime wedge"
+ },
+ "taco_pescado": {
+  "restaurant": "Taco Dreiland",
+  "color": "#FFC49B",
+  "plate": "round emerald green ceramic plate, the whole plate is green",
+  "dish": "Three open corn tacos with golden battered fish pieces, shredded purple and white cabbage, pale lime mayonnaise drizzle, coriander and red chilli"
+ },
+ "taco_birria": {
+  "restaurant": "Taco Dreiland",
+  "color": "#FFC49B",
+  "plate": "round plate with an ultramarine blue glaze",
+  "dish": "Three folded crisp fried corn tacos, golden brown tortillas stained orange-red by chilli fat with dark toasted spots, shredded beef and melted cheese coming out, coriander, a small round bowl of dark red broth with chopped onion"
+ },
+ "taco_hongos": {
+  "restaurant": "Taco Dreiland",
+  "color": "#FFC49B",
+  "plate": "round emerald green ceramic plate, the whole plate is green",
+  "dish": "Three open tacos on dark slate-coloured corn tortillas, piled with browned oyster mushrooms, black beans, avocado slices, green pumpkin seeds and pink pickled onions"
+ },
+ "taco_bowl": {
+  "restaurant": "Taco Dreiland",
+  "color": "#FFC49B",
+  "plate": "round bowl with an ultramarine blue glaze",
+  "dish": "Round bowl divided into sections of white lime rice, grilled chicken strips, black beans, yellow sweetcorn, tomato salsa and green guacamole"
+ },
+ "taco_quesadilla": {
+  "restaurant": "Taco Dreiland",
+  "color": "#FFC49B",
+  "plate": "round plate with a glossy emerald green glaze",
+  "dish": "Toasted golden quesadilla cut into six triangles in a circle, melted cheese and red pepper at the edges, small round dish of tomato salsa"
+ },
+ "taco_churros": {
+  "restaurant": "Taco Dreiland",
+  "color": "#FFC49B",
+  "plate": "round plate with an ultramarine blue glaze",
+  "dish": "Six golden ridged churros dusted with cinnamon sugar around a small round dish of glossy dark chocolate sauce"
+ },
+ "zeder_hummus": {
+  "restaurant": "Zeder und Zaatar",
+  "color": "#C5DB7A",
+  "plate": "round terracotta plate with a glossy cream-white inside",
+  "dish": "Smooth swirled hummus filling the round plate, a pool of green olive oil, whole chickpeas in the centre, red paprika and parsley"
+ },
+ "zeder_moutabal": {
+  "restaurant": "Zeder und Zaatar",
+  "color": "#C5DB7A",
+  "plate": "round hand-painted cobalt blue and white plate with the pattern only on the rim",
+  "dish": "Creamy pale smoked aubergine dip spread in a round swirl, ruby pomegranate seeds, olive oil and small mint leaves"
+ },
+ "zeder_fattoush": {
+  "restaurant": "Zeder und Zaatar",
+  "color": "#C5DB7A",
+  "plate": "round hand-painted cobalt blue and white plate with the pattern only on the rim",
+  "dish": "Colourful chopped salad of red tomatoes, cucumber, pink radish slices, romaine, mint and purslane with crisp golden bread pieces and dark red sumac"
+ },
+ "zeder_falafel": {
+  "restaurant": "Zeder und Zaatar",
+  "color": "#C5DB7A",
+  "plate": "round terracotta plate with a glossy cream-white inside",
+  "dish": "Exactly five large crisp brown falafel around a small round dish of white tahini sauce, one falafel broken open and green inside, bright pink pickled turnip sticks and parsley leaves"
+ },
+ "zeder_halloumi": {
+  "restaurant": "Zeder und Zaatar",
+  "color": "#C5DB7A",
+  "plate": "round hand-painted cobalt blue and white plate with the pattern only on the rim",
+  "dish": "Grilled halloumi slices with dark grill marks, blistered cherry tomatoes on the vine, a thin honey drizzle and thyme sprigs"
+ },
+ "zeder_shish": {
+  "restaurant": "Zeder und Zaatar",
+  "color": "#C5DB7A",
+  "plate": "round terracotta plate with a glossy cream-white inside",
+  "dish": "Two skewers of golden charred chicken cubes over yellow rice, chopped tomato and cucumber salad, white garlic cream in a small round dish"
+ },
+ "zeder_kafta": {
+  "restaurant": "Zeder und Zaatar",
+  "color": "#C5DB7A",
+  "plate": "round hand-painted cobalt blue and white plate with the pattern only on the rim",
+  "dish": "Three grilled minced lamb kafta fingers with char marks on white rice with toasted vermicelli, grilled tomato half, red onion and parsley"
+ },
+ "ramen_tonkotsu": {
+  "restaurant": "Ramen Rhy",
+  "color": "#F7C548",
+  "plate": "deep round ramen bowl with a matt black glaze",
+  "dish": "Round bowl of creamy pale pork broth full of thin yellow ramen noodles in a neat fold, two round slices of seared pork belly, a halved soft-boiled egg with a jammy deep orange yolk, sliced green spring onions and one dark nori sheet"
+ },
+ "ramen_shoyu": {
+  "restaurant": "Ramen Rhy",
+  "color": "#F7C548",
+  "plate": "deep round ramen bowl, red-brown glaze with a dark rim",
+  "dish": "Round bowl of clear brown soy broth full of wavy yellow ramen noodles, a row of thin boneless roast chicken slices with browned skin, light brown bamboo shoots, a halved soft-boiled egg with a jammy deep orange yolk, one dark nori sheet and spring onion"
+ },
+ "ramen_miso": {
+  "restaurant": "Ramen Rhy",
+  "color": "#F7C548",
+  "plate": "deep round ramen bowl with a matt black glaze",
+  "dish": "Round bowl of orange miso broth full of thick wavy yellow ramen noodles, shining red chilli oil, minced pork, a heap of yellow sweetcorn, bean sprouts, sliced green spring onions and a melting cube of butter"
+ },
+ "ramen_vegan": {
+  "restaurant": "Ramen Rhy",
+  "color": "#F7C548",
+  "plate": "deep round ramen bowl, red-brown glaze with a dark rim",
+  "dish": "Round bowl of creamy beige sesame broth with red chilli oil drops, brown minced tofu, halved pak choi, noodles, sesame seeds and chilli threads"
+ },
+ "ramen_gyoza": {
+  "restaurant": "Ramen Rhy",
+  "color": "#F7C548",
+  "plate": "round indigo blue plate with a fine white wave pattern at the rim",
+  "dish": "Exactly six large pan-fried gyoza in a ring with golden brown crisp bases, a small round dish of dark dipping sauce in the middle, spring onion rings"
+ },
+ "ramen_karaage": {
+  "restaurant": "Ramen Rhy",
+  "color": "#F7C548",
+  "plate": "round indigo blue plate with a fine white wave pattern at the rim",
+  "dish": "Crisp dark golden pieces of Japanese fried chicken, a lemon wedge, shredded white cabbage and a small spoonful of pale mayonnaise"
+ },
+ "nonna_ragu": {
+  "restaurant": "Nonna Nord",
+  "color": "#A9CCFF",
+  "plate": "round cream-coloured pasta plate with a wide rim",
+  "dish": "Nest of wide yellow tagliatelle coated in dark red meat ragù, grated parmesan on top and one small basil leaf"
+ },
+ "nonna_carbonara": {
+  "restaurant": "Nonna Nord",
+  "color": "#A9CCFF",
+  "plate": "round deep plate with a warm terracotta red glaze",
+  "dish": "Twirled spaghetti in glossy pale yellow egg sauce, many small crisp golden-brown cubes of fried guanciale bacon, a snow of grated pecorino and coarse black pepper, nothing else"
+ },
+ "nonna_pesto": {
+  "restaurant": "Nonna Nord",
+  "color": "#A9CCFF",
+  "plate": "round cream-coloured pasta plate with a wide rim",
+  "dish": "Big tangle of trofie pasta twists coated in bright green basil pesto, a few small potato cubes and short pieces of green beans among the pasta, toasted pine nuts and parmesan shavings"
+ },
+ "nonna_arrabbiata": {
+  "restaurant": "Nonna Nord",
+  "color": "#A9CCFF",
+  "plate": "round deep plate with a warm terracotta red glaze",
+  "dish": "Rigatoni in bright red chunky tomato sauce with thin red chilli rings, sliced garlic and chopped parsley"
+ },
+ "nonna_linguine": {
+  "restaurant": "Nonna Nord",
+  "color": "#A9CCFF",
+  "plate": "round cream-coloured pasta plate with a wide rim",
+  "dish": "Linguine with open black mussels showing orange flesh, chopped parsley, garlic slices and a light glossy white wine sauce"
+ },
+ "nonna_ravioli": {
+  "restaurant": "Nonna Nord",
+  "color": "#A9CCFF",
+  "plate": "round deep plate with a warm terracotta red glaze",
+  "dish": "Eight square ravioli with fluted edges in browned butter, crisp green sage leaves, grated parmesan and cracked pepper"
+ },
+ "nonna_lasagne": {
+  "restaurant": "Nonna Nord",
+  "color": "#A9CCFF",
+  "plate": "round cream-coloured pasta plate with a wide rim",
+  "dish": "One thick square of lasagne seen from above with browned bubbling cheese crust, red sauce at the edges and a basil leaf"
+ },
+ "kebab_doener": {
+  "restaurant": "Kebab Kollektiv",
+  "color": "#E8B79A",
+  "plate": "round plate with a deep teal glaze and a thin copper-coloured rim",
+  "dish": "Döner kebab, a thick toasted flatbread pocket stuffed full, lying on its side with the open edge towards the camera, a lot of paper-thin crinkled brown shavings of döner meat, red cabbage, tomato, lettuce, onion and white yoghurt sauce"
+ },
+ "kebab_dueruem": {
+  "restaurant": "Kebab Kollektiv",
+  "color": "#E8B79A",
+  "plate": "round off-white enamel plate with a dark blue rim",
+  "dish": "Dürüm wrap cut in half, both halves side by side with cut faces up showing meat, red cabbage, lettuce and tomato, toasted thin bread"
+ },
+ "kebab_teller": {
+  "restaurant": "Kebab Kollektiv",
+  "color": "#E8B79A",
+  "plate": "round plate with a deep teal glaze and a thin copper-coloured rim",
+  "dish": "Big heap of paper-thin crinkled golden-brown shavings of döner meat, a mound of reddish bulgur, chopped tomato and cucumber salad, red cabbage, a spoonful of white yoghurt sauce and a small triangle of flatbread"
+ },
+ "kebab_adana": {
+  "restaurant": "Kebab Kollektiv",
+  "color": "#E8B79A",
+  "plate": "round off-white enamel plate with a dark blue rim",
+  "dish": "Two long flat minced lamb kebabs with ridges and char marks, without skewers, lying on a round thin flatbread inside the plate, one grilled green chilli, a grilled tomato half, sliced red onion with sumac and parsley"
+ },
+ "kebab_falafel": {
+  "restaurant": "Kebab Kollektiv",
+  "color": "#E8B79A",
+  "plate": "round plate with a deep teal glaze and a thin copper-coloured rim",
+  "dish": "Exactly six round brown crisp falafel, smooth hummus with olive oil, a heap of green tabbouleh of parsley and tomato, and pink pickled turnip sticks"
+ },
+ "kebab_lahmacun": {
+  "restaurant": "Kebab Kollektiv",
+  "color": "#E8B79A",
+  "plate": "round off-white enamel plate with a dark blue rim",
+  "dish": "Whole thin round lahmacun with crisp browned edge and red spiced minced meat, a handful of parsley and red onion in the centre, lemon wedge"
+ },
+ "grueen_randen": {
+  "restaurant": "Grüenzüüg",
+  "color": "#A8E6CF",
+  "plate": "round matt white plate with a raw clay edge",
+  "dish": "Thin overlapping slices of deep purple and yellow beetroot in a circle, dots of white cashew cream, walnut pieces and dill"
+ },
+ "grueen_sellerie": {
+  "restaurant": "Grüenzüüg",
+  "color": "#A8E6CF",
+  "plate": "round plate with a deep rust red glaze",
+  "dish": "One large golden breaded schnitzel with a crisp crumb coating, potato and cucumber salad with chives, a lemon wedge and a small heap of red cranberry sauce directly on the plate"
+ },
+ "grueen_risotto": {
+  "restaurant": "Grüenzüüg",
+  "color": "#A8E6CF",
+  "plate": "round matt white plate with a raw clay edge",
+  "dish": "Creamy orange pumpkin barley risotto spread in a circle, roasted pumpkin wedges, crisp sage leaves and green pumpkin seeds"
+ },
+ "grueen_linsen": {
+  "restaurant": "Grüenzüüg",
+  "color": "#A8E6CF",
+  "plate": "round plate with a deep rust red glaze",
+  "dish": "Twirled wholegrain spaghetti with dark red lentil and tomato sauce, toasted breadcrumbs and chopped parsley"
+ },
+ "grueen_burger": {
+  "restaurant": "Grüenzüüg",
+  "color": "#A8E6CF",
+  "plate": "round matt white plate with a raw clay edge",
+  "dish": "Open burger with red bean patty, pale sauerkraut, lettuce and mustard sauce, sesame bun lid beside it, golden roasted potato wedges"
+ },
+ "grueen_crumble": {
+  "restaurant": "Grüenzüüg",
+  "color": "#A8E6CF",
+  "plate": "round plate with a deep rust red glaze",
+  "dish": "Warm apple crumble covering the plate, thick crunchy golden-brown oat and butter crumbs in uneven clumps on top, soft baked apple pieces showing between them, a pool of pale vanilla sauce at one side and a dusting of cinnamon"
+ },
+ "sueessi_rueebli": {
+  "restaurant": "Süessi Egge",
+  "color": "#FFB3CC",
+  "plate": "round plate with a deep teal blue glaze",
+  "dish": "One large wedge of moist carrot cake lying flat, seen from straight above, smooth shiny white lemon icing on top, decorated with one tiny marzipan carrot, orange with a green leafy top, chopped almonds along the edge"
+ },
+ "sueessi_kaese": {
+  "restaurant": "Süessi Egge",
+  "color": "#FFB3CC",
+  "plate": "round plate with a soft sage green glaze",
+  "dish": "One wedge of creamy baked cheesecake seen from above with golden surface, glossy red berry sauce, raspberries and blueberries"
+ },
+ "sueessi_schoggi": {
+  "restaurant": "Süessi Egge",
+  "color": "#FFB3CC",
+  "plate": "round white porcelain plate with a smooth rim and a thin gold line",
+  "dish": "One wedge of dark flourless chocolate cake with cracked top seen from above, cocoa dusting, a spoonful of whipped cream and one strawberry"
+ },
+ "sueessi_kirsch": {
+  "restaurant": "Süessi Egge",
+  "color": "#FFB3CC",
+  "plate": "round white porcelain plate with a smooth rim and a thin gold line",
+  "dish": "Whole small round tart with golden pastry edge filled with dark red glossy cherries in pale baked custard, light icing sugar"
+ },
+ "sueessi_waffel": {
+  "restaurant": "Süessi Egge",
+  "color": "#FFB3CC",
+  "plate": "round plate with a soft sage green glaze",
+  "dish": "Round golden waffle with deep squares, warm mixed berries with red juice, one scoop of vanilla ice cream and icing sugar"
+ },
+ "sueessi_fondant": {
+  "restaurant": "Süessi Egge",
+  "color": "#FFB3CC",
+  "plate": "round plate with a deep teal blue glaze",
+  "dish": "Small round chocolate fondant with liquid dark chocolate flowing out, one scoop of vanilla ice cream, cocoa powder and raspberries"
+ },
+ "sueessi_laeckerli": {
+  "restaurant": "Süessi Egge",
+  "color": "#FFB3CC",
+  "plate": "round plate with a deep teal blue glaze",
+  "dish": "Exactly six rectangular brown honey spice biscuits with a thin cracked white sugar glaze, placed in two rows of three, a few whole almonds and thin strips of candied orange peel around them"
+ }
+}
