@@ -80,10 +80,14 @@ class _MapState extends State<_Map> {
   late final _constraint = _StayInBasel(widget.map.fitPadding);
   late final _tiles = _Tiles();
 
+  /// After a swipe the map drifts on by itself, without a finger on it.
+  bool _drifts = false;
+
   // The options are compared on every build, so the callbacks stay the same.
+  void _heard(MapEvent event) => _drifts = event is MapEventFlingAnimation;
   void _tapped(TapPosition _, LatLng point) => widget.map.onTap?.call(point);
   void _moved(MapCamera camera, bool byHand) =>
-      widget.map.onMove?.call(camera.center, byHand);
+      widget.map.onMove?.call(camera.center, byHand && !_drifts);
   void _ready() => widget.map.onReady?.call();
 
   @override
@@ -115,6 +119,7 @@ class _MapState extends State<_Map> {
           keyboardOptions: const KeyboardOptions.disabled(),
         ),
         onTap: _tapped,
+        onMapEvent: _heard,
         onPositionChanged: _moved,
         onMapReady: _ready,
       ),

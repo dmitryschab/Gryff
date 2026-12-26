@@ -286,6 +286,29 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
+  testWidgets('"Follow again" works at once, while the map still drifts after a swipe', (tester) async {
+    await start(tester, AppRole.customer);
+    place();
+    await settle(tester);
+    await tester.tap(find.byType(LiveCard).hitTestable());
+    await settle(tester);
+    LatLng middle() => tester.widget<GryffMap>(find.byType(GryffMap).last).controller!.camera.center;
+    final before = middle();
+
+    await tester.flingFrom(const Offset(120, 250), const Offset(160, 120), 1500);
+    await tester.pump(const Duration(milliseconds: 100));
+    final left = middle();
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(middle(), isNot(left), reason: 'the map drifts');
+    final again = find.bySemanticsLabel('Follow again');
+    await tester.tap(again);
+    await pumpFor(tester, const Duration(seconds: 2));
+    expect(again, findsNothing);
+    expect(middle().latitude, closeTo(before.latitude, 1e-4));
+    expect(middle().longitude, closeTo(before.longitude, 1e-4));
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('with reduced motion the vehicle and the map move together', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
       reduceMotion: true,
