@@ -58,7 +58,7 @@ The person holding the phone plays one role at a time. `DemoDirector` plays the 
   "cuisine": {"en": "Sushi and sushi burgers", "de": "Sushi und Sushi-Burger"},
   "categories": ["sushi", "burger"],
   "blurb": {"en": "One sentence.", "de": "Ein Satz."},
-  "address": "Flughafenstrasse 31, 4056 Basel", "district": "Erlenmatt",
+  "address": "Flughafenstrasse 31, 4056 Basel", "district": "St. Johann",
   "lat": 47.0, "lng": 7.0, "carFreeZone": false,
   "color": "#FF9C8A",
   "rating": 4.8, "ratingCount": 172, "priceLevel": 2, "prepMinutes": 20,
@@ -163,3 +163,26 @@ alive, and lies a slim strip on top to change sides.
 Minutes on screen are nominal, time itself runs `demoSpeed` times faster. So show **minutes left**
 (`store.etaOf`, `order.cookLeftAt`), never a clock time in the future: the phone's clock does not run faster.
 Times in the past (`order.events`) are fine. Offers to couriers count in real seconds.
+
+## Who decides who delivers
+
+The operator chooses by hand, for every order, between two very different things:
+
+| | Own courier | Partner company |
+|---|---|---|
+| The operator picks | a person | a company, never one of its drivers |
+| Store | `offer(order, courier)` | `request(order, partner)` |
+| Then | the courier accepts or declines | the company's dispatcher accepts and picks a driver with `dispatch(order, driver)`, or uses `declineRequest(order)`; the driver confirms with `acceptOffer` |
+| If the driver says no | the order is free again | the question goes back to the company, the restaurant notices nothing |
+| Costs | nothing extra | a fixed price per zone, `Pricing.partnerPrice` |
+
+This is not a matter of taste. Swiss courts have treated firms whose staff worked through somebody else's
+app as staff leasing that needs a permit, so a partner has to act as an independent transport company.
+Do not add automatic assignment, ratings of people, or counters for declined jobs.
+
+`dispatchOptions(order)` returns everybody who can be asked, with time, price and a `Hurdle` when it is not
+possible right now: off duty, busy, declined, or a motor vehicle in the car-free inner city outside
+Monday to Saturday, 5 to 11.
+
+A person in the courier role plays a courier (`beCourier`) or the dispatcher of a partner company
+(`beDispatcher`). `DemoDirector` plays everybody else.

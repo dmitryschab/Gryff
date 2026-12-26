@@ -671,7 +671,7 @@ class GryffStore extends ChangeNotifier {
       confirmPickup(riding);
     }
     accept(spawnOrder(restaurantId, placedAt: ago(4)), 20);
-    final fetched = spawnOrder(restaurantId, placedAt: ago(9));
+    final fetched = spawnOrder(restaurantId, placedAt: ago(9), vehicle: Vehicle.car);
     accept(fetched, 15);
     send(fetched, 'p-yusuf');
     spawnOrder(restaurantId);
