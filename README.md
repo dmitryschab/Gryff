@@ -3,8 +3,10 @@
 Food delivery for local restaurants in Basel. One Flutter app for Android and iOS with three roles:
 
 - **Customer**: find a restaurant, order, follow the courier live on the map.
-- **Restaurant**: take orders and decide by hand who delivers, the own team or a Gryff partner.
-- **Courier**: get an offer, accept or decline, pick up, deliver, see earnings.
+- **Restaurant**: take orders and decide by hand who delivers: a courier of the own team, or a delivery company
+  that is a partner.
+- **Courier**: get an offer, accept or decline, pick up, deliver. The same side holds the desk of a delivery company,
+  where a dispatcher takes requests and picks the driver.
 
 This is an MVP mock. There is no server, no real payment and no real GPS. All three roles share one state on
 the phone, so an order placed as a customer shows up at the restaurant and then at the courier.
@@ -35,9 +37,9 @@ flutter test
 ## What is real and what is not
 
 - Kiatoria is a real restaurant with its public menu. Allergens and origin are not confirmed yet, and the app says so.
-- The other 14 restaurants, all couriers and all customers are made up.
+- The other 14 restaurants, both delivery companies, all couriers and all customers are made up.
 - The plate pictures are AI-made placeholders, to be replaced by the restaurants' own photos.
-- Prices, fees and courier pay are placeholders.
+- Delivery fees, partner prices and wages are placeholders.
 
 ## Credits
 

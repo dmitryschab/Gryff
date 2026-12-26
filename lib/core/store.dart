@@ -798,6 +798,16 @@ class GryffStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The courier cannot do an accepted job after all. Works until the food is
+  /// in the bag and has the same result as saying no to the offer.
+  void giveBack(Order order) {
+    final before =
+        order.courierState == CourierState.toRestaurant || order.courierState == CourierState.atRestaurant;
+    if (!before || order.kitchen == KitchenState.handedOver) return;
+    order.courierState = CourierState.offered;
+    declineOffer(order);
+  }
+
   void arriveAtRestaurant(Order order) {
     final c = courierOf(order);
     if (c == null || order.courierState != CourierState.toRestaurant) return;
@@ -887,6 +897,26 @@ class GryffStore extends ChangeNotifier {
         tips: c.done.fold<double>(0, (sum, j) => sum + j.tip),
       ),
     ];
+  }
+
+  /// Sample deliveries for the hours before the demo began, so that nobody's
+  /// day starts empty. Does nothing for a day that has deliveries already.
+  void fillDays() {
+    for (final c in couriers) {
+      if (c.done.isNotEmpty || c.workedBefore.inMinutes < 30) continue;
+      final random = math.Random(c.id.codeUnits.fold<int>(11, (a, b) => a * 31 + b & 0xFFFFFF));
+      final from = c.restaurantId == null ? restaurants : [restaurant(c.restaurantId!)];
+      for (var minutes = c.workedBefore.inMinutes - 24; minutes > 0; minutes -= 24 + random.nextInt(9)) {
+        c.done.add(
+          DoneJob(
+            at: now().subtract(Duration(minutes: minutes)),
+            tip: Pricing.tips[random.nextInt(Pricing.tips.length)],
+            restaurant: from[random.nextInt(from.length)].name,
+            meters: 900 + random.nextInt(2900).toDouble(),
+          ),
+        );
+      }
+    }
   }
 
   void _free(Courier c) {
