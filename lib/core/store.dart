@@ -37,6 +37,16 @@ class Quote {
   }
 }
 
+/// What the customer has chosen for the next order, kept while they go back
+/// and forth between the menu, the basket and the checkout.
+class CheckoutDraft {
+  bool pickup = false;
+  bool leaveAtDoor = false;
+  double tip = 0;
+  String kitchenNote = '';
+  String courierNote = '';
+}
+
 /// Why somebody in the "Who delivers?" list cannot be asked right now.
 enum Hurdle {
   /// Not working, or no vehicle on the road.
@@ -110,11 +120,17 @@ class GryffStore extends ChangeNotifier {
     orders.clear();
     basket.clear();
     basketRestaurantId = null;
+    draft = CheckoutDraft();
+    thanked.clear();
+    marketing = false;
     favourites.clear();
     closed.clear();
     soldOut.clear();
     busyMinutes.clear();
     _prices.clear();
+    _catalogDishes
+      ..values.forEach(_replaceDish)
+      ..clear();
     _boards.clear();
     favouritePartners
       ..clear()
@@ -220,6 +236,38 @@ class GryffStore extends ChangeNotifier {
 
   void setPrice(Dish dish, double price) => update(() => _prices[dish.id] = price);
 
+  /// Dishes as they were in the catalog, before the restaurant stated their facts.
+  final Map<String, Dish> _catalogDishes = {};
+
+  /// The restaurant states the allergens of a dish and where its meat and fish
+  /// come from. Customers see it at once.
+  void stateFacts(Dish dish, {required List<String> allergens, Txt? origin}) => update(() {
+    _catalogDishes.putIfAbsent(dish.id, () => dish);
+    _replaceDish(
+      Dish(
+        id: dish.id,
+        restaurantId: dish.restaurantId,
+        name: dish.name,
+        desc: dish.desc,
+        price: dish.price,
+        image: dish.image,
+        popular: dish.popular,
+        tags: dish.tags,
+        allergens: allergens,
+        origin: origin,
+        alcohol: dish.alcohol,
+        options: dish.options,
+      ),
+    );
+  });
+
+  void _replaceDish(Dish dish) {
+    for (final section in restaurant(dish.restaurantId).menu) {
+      final i = section.dishes.indexWhere((d) => d.id == dish.id);
+      if (i >= 0) section.dishes[i] = dish;
+    }
+  }
+
   /// Extra cooking time while the kitchen is busy.
   void setBusy(String restaurantId, int minutes) => update(() => busyMinutes[restaurantId] = minutes);
 
@@ -233,6 +281,13 @@ class GryffStore extends ChangeNotifier {
   String? basketRestaurantId;
   final Set<String> favourites = {};
   PayWith payWith = PayWith.twint;
+  CheckoutDraft draft = CheckoutDraft();
+
+  /// Delivered orders whose thank-you the customer has seen.
+  final Set<String> thanked = {};
+
+  /// News by mail. Off until the customer switches it on.
+  bool marketing = false;
 
   void setAddress(Place place) => update(() {
     address = place;
@@ -670,11 +725,22 @@ class GryffStore extends ChangeNotifier {
       arriveAtRestaurant(riding);
       confirmPickup(riding);
     }
+    _dateBack(riding, [26, 25, 8, 8, 7, 2, 0]);
     accept(spawnOrder(restaurantId, placedAt: ago(4)), 20);
+    _dateBack(orders.last, [4, 3]);
     final fetched = spawnOrder(restaurantId, placedAt: ago(9), vehicle: Vehicle.car);
     accept(fetched, 15);
     send(fetched, 'p-yusuf');
+    _dateBack(fetched, [9, 8, 1, 0]);
     spawnOrder(restaurantId);
+  }
+
+  /// Gives the history of a sample order times that make sense, in minutes ago.
+  void _dateBack(Order order, List<int> minutes) {
+    for (var i = 0; i < math.min(minutes.length, order.events.length); i++) {
+      final e = order.events[i];
+      order.events[i] = OrderEvent(e.kind, now().subtract(Duration(minutes: minutes[i])), who: e.who);
+    }
   }
 
   // ------------------------------------------------------------- couriers
@@ -916,6 +982,15 @@ class GryffStore extends ChangeNotifier {
           ),
         );
       }
+    }
+  }
+
+  /// Whoever waits far from any house (sample positions can lie in the Rhine)
+  /// waits at the nearest address instead.
+  void parkCouriers() {
+    for (final c in couriers.where((c) => c.ride == null)) {
+      final house = geo.nearestAddress(c.position).position;
+      if (const Distance().as(LengthUnit.Meter, c.position, house) > 60) c.position = house;
     }
   }
 
