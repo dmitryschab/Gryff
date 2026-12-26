@@ -24,6 +24,9 @@ Future<void> showDispatch(BuildContext context, Order order) {
   );
 }
 
+/// Somebody can be asked elsewhere while the sheet is open. A sheet that is closing keeps its looks.
+bool _settled(BuildContext context, Order order) => ModalRoute.of(context)!.isCurrent && !order.needsCourier;
+
 class _Choices extends StatelessWidget {
   const _Choices({required this.order, required this.picked});
 
@@ -33,6 +36,19 @@ class _Choices extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = GryffScope.of(context);
+    if (_settled(context, order)) {
+      final who = whoDelivers(context, store, order);
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Text(
+          context.tr(
+            '$who has been asked for this order already.',
+            '$who ist für diese Bestellung schon angefragt.',
+          ),
+          style: GText.subheading,
+        ),
+      );
+    }
     final options = store.dispatchOptions(order);
     final inside = store.restaurant(order.restaurantId).carFreeZone;
     final team = options.where((o) => o.courier != null).toList();
@@ -82,7 +98,7 @@ class _Choices extends StatelessWidget {
               NoteBox(
                 context.tr(
                   'Nobody can come right now. Try again in a few minutes, the list updates by itself.',
-                  'Gerade kann niemand kommen. Versuche es in ein paar Minuten, die Liste erneuert sich selbst.',
+                  'Gerade kann niemand kommen. Versuch es in ein paar Minuten nochmals, die Liste erneuert sich selbst.',
                 ),
                 tone: GTone.waiting,
               ),
@@ -102,7 +118,7 @@ class _Choices extends StatelessWidget {
               const SizedBox(height: 8),
               NoteBox(
                 context.tr(
-                  '${inside ? 'You are' : 'The customer is'} in the car-free inner city. Cars and scooters may only drive there from Monday to Saturday, 5 to 11. Choose a bike.',
+                  '${inside ? 'You are' : 'The customer is'} in the car-free inner city. Cars and scooters may only drive there from Monday to Saturday, 5 to 11 am. Choose a bike.',
                   '${inside ? 'Du bist' : 'Der Gast ist'} in der autofreien Innenstadt. Autos und Roller dürfen dort nur Montag bis Samstag von 5 bis 11 Uhr fahren. Wähle ein Velo.',
                 ),
                 icon: Icons.pedal_bike_rounded,
@@ -185,6 +201,13 @@ class _AskButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = GryffScope.of(context);
+    if (_settled(context, order)) {
+      return GButton(
+        context.tr('Close', 'Schliessen'),
+        kind: GButtonKind.soft,
+        onPressed: () => Navigator.of(context).pop(),
+      );
+    }
     final option = store.dispatchOptions(order).where((o) => o.id == id && o.hurdle == null).firstOrNull;
     if (option == null) {
       return GButton(context.tr('Choose who delivers', 'Wähle, wer liefert'), onPressed: null);
@@ -204,8 +227,8 @@ class _AskButton extends StatelessWidget {
           GToast.show(
             context,
             context.tr(
-              '$name cannot come any more. Choose someone else.',
-              '$name kann nicht mehr. Wähle jemand anderen.',
+              '$name is no longer available. Choose someone else.',
+              '$name ist nicht mehr verfügbar. Wähle jemand anderen.',
             ),
             icon: Icons.info_outline_rounded,
           );

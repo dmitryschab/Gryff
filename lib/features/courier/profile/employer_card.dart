@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+
 import '../../../core/beat.dart';
 import '../../../core/format.dart';
 import '../../../core/models.dart';
@@ -59,69 +61,72 @@ class ControlPage extends StatelessWidget {
     final store = GryffScope.of(context);
     final company = store.partner(courier.partnerId);
     final contact = company?.phone ?? store.restaurant(courier.restaurantId!).address;
-    return Theme(
-      data: gryffTheme(),
-      child: Scaffold(
-        backgroundColor: employerColor(store, courier),
-        body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.all(GSpace.s),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: GIconButton(
-                        Icons.close_rounded,
-                        label: MaterialLocalizations.of(context).closeButtonLabel,
-                        color: GColors.ink,
-                        onPressed: () => Navigator.of(context).pop(),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Theme(
+        data: gryffTheme(),
+        child: Scaffold(
+          backgroundColor: employerColor(store, courier),
+          body: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 560),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(GSpace.s),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: GIconButton(
+                          Icons.close_rounded,
+                          label: MaterialLocalizations.of(context).closeButtonLabel,
+                          color: GColors.ink,
+                          onPressed: () => Navigator.of(context).pop(),
+                        ),
                       ),
                     ),
-                  ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _Portrait(courier),
-                          const SizedBox(height: GSpace.xxl),
-                          FitWords(
-                            child: Text(courier.name, style: RoadText.large.onPlate.copyWith(fontSize: 68)),
-                          ),
-                          const SizedBox(height: GSpace.s),
-                          Text(
-                            context.tr(
-                              'works for ${store.employerOf(courier)}',
-                              'arbeitet für ${store.employerOf(courier)}',
+                    Expanded(
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _Portrait(courier),
+                            const SizedBox(height: GSpace.xxl),
+                            FitWords(
+                              child: Text(courier.name, style: RoadText.large.onPlate.copyWith(fontSize: 68)),
                             ),
-                            style: GText.title.onPlate,
-                          ),
-                          const SizedBox(height: GSpace.xxl),
-                          _Line(
-                            context.tr('Employer', 'Arbeitgeber'),
-                            '${store.employerOf(courier)}\n$contact',
-                          ),
-                          _Line(context.tr('Vehicle', 'Fahrzeug'), courier.vehicle.label(context)),
-                          _Line(
-                            context.tr('Documents', 'Dokumente'),
-                            context.tr('Checked by the employer', 'Vom Arbeitgeber geprüft'),
-                          ),
-                          Beat(
-                            builder: (context, now) => _Line(
-                              context.tr('Now', 'Jetzt'),
-                              '${dateLabel(now)}, ${clock(now)}:${now.second.toString().padLeft(2, '0')}',
+                            const SizedBox(height: GSpace.s),
+                            Text(
+                              context.tr(
+                                'works for ${store.employerOf(courier)}',
+                                'arbeitet für ${store.employerOf(courier)}',
+                              ),
+                              style: GText.title.onPlate,
                             ),
-                          ),
-                        ],
+                            const SizedBox(height: GSpace.xxl),
+                            _Line(
+                              context.tr('Employer', 'Arbeitgeber'),
+                              '${store.employerOf(courier)}\n$contact',
+                            ),
+                            _Line(context.tr('Vehicle', 'Fahrzeug'), courier.vehicle.label(context)),
+                            _Line(
+                              context.tr('Documents', 'Dokumente'),
+                              context.tr('Checked by the employer', 'Vom Arbeitgeber geprüft'),
+                            ),
+                            Beat(
+                              builder: (context, now) => _Line(
+                                context.tr('Now', 'Jetzt'),
+                                '${dateLabel(now)}, ${clock(now)}:${now.second.toString().padLeft(2, '0')}',
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

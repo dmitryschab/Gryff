@@ -147,8 +147,8 @@ class _HoursCard extends StatelessWidget {
                     'Höchstens 9 Stunden Lenkzeit am Tag, danach mindestens 11 Stunden Ruhe.',
                   )
                 : context.tr(
-                    'After your day at least 11 hours of rest.',
-                    'Nach deinem Tag mindestens 11 Stunden Ruhe.',
+                    'After work, at least 11 hours of rest.',
+                    'Nach Feierabend mindestens 11 Stunden Ruhe.',
                   ),
             style: GText.small.copyWith(color: p.secondary),
           ),

@@ -65,7 +65,7 @@ class OrderDishes extends StatelessWidget {
     final parts = [
       if (order.deliveryFee > 0) '${context.tr('delivery', 'Lieferung')} ${chf(order.deliveryFee)}',
       if (order.smallOrderFee > 0)
-        '${context.tr('small order fee', 'Mindermengenzuschlag')} ${chf(order.smallOrderFee)}',
+        '${context.tr('small order fee', 'Kleinmengenzuschlag')} ${chf(order.smallOrderFee)}',
       if (order.tip > 0) '${context.tr('tip', 'Trinkgeld')} ${chf(order.tip)}',
     ];
     return parts.isEmpty ? '' : '${context.tr('With', 'Mit')} ${parts.map(tight).join(', ')}';

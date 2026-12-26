@@ -20,7 +20,7 @@ Future<void> showChooseDriver(BuildContext context, Order order, Partner company
       builder: (context, id, _) {
         final store = GryffScope.of(context);
         final driver = store.courier(id);
-        if (!_open(order, company)) {
+        if (_ranOut(context, order, company)) {
           return GButton(
             context.tr('Close', 'Schliessen'),
             kind: GButtonKind.soft,
@@ -43,9 +43,10 @@ Future<void> showChooseDriver(BuildContext context, Order order, Partner company
   picked.dispose();
 }
 
-/// The question can run out while the sheet is open.
-bool _open(Order order, Partner company) =>
-    order.partnerId == company.id && order.courierId == null && order.courierState == CourierState.offered;
+/// The question can run out while the sheet is open. A sheet that is closing keeps its looks.
+bool _ranOut(BuildContext context, Order order, Partner company) =>
+    ModalRoute.of(context)!.isCurrent &&
+    (order.partnerId != company.id || order.courierId != null || order.courierState != CourierState.offered);
 
 class _Drivers extends StatelessWidget {
   const _Drivers({required this.order, required this.company, required this.picked});
@@ -57,7 +58,7 @@ class _Drivers extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final store = GryffScope.of(context);
-    if (!_open(order, company)) {
+    if (_ranOut(context, order, company)) {
       return Padding(
         padding: GSpace.page,
         child: Text(
@@ -98,7 +99,7 @@ class _Option extends StatelessWidget {
 
   String _why(BuildContext context, Hurdle hurdle) => switch (hurdle) {
     Hurdle.offDuty => context.tr('Off duty', 'Nicht im Dienst'),
-    Hurdle.busy => context.tr('On another delivery', 'Auf einer anderen Lieferung'),
+    Hurdle.busy => context.tr('On another delivery', 'Mit einer anderen Lieferung unterwegs'),
     Hurdle.declined => context.tr('Not available for this one', 'Für diese nicht verfügbar'),
     Hurdle.carFreeZone => context.tr(
       'Cars may not enter the inner city now, a bike can',

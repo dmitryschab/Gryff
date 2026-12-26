@@ -93,7 +93,12 @@ class _RoadMapState extends State<RoadMap> with TickerProviderStateMixin {
       setState(() => _touched = null);
     }
     final camera = _map.camera;
-    var target = widget.courier.positionAt(GryffScope.read(context).now());
+    final still = MediaQuery.disableAnimationsOf(context);
+    final clock = GryffScope.read(context).now();
+    // With "reduce motion" the vehicle moves once a second, and the camera with it.
+    var target = widget.courier.positionAt(
+      still ? clock.subtract(Duration(milliseconds: clock.millisecond)) : clock,
+    );
     var zoom = widget.zoom;
     final fit = widget.fit;
     final covered = RoadLayout.covered(context);
@@ -112,7 +117,7 @@ class _RoadMapState extends State<RoadMap> with TickerProviderStateMixin {
       target = view.center;
       zoom = view.zoom;
     }
-    final share = MediaQuery.disableAnimationsOf(context) ? 1.0 : 1 - math.exp(-seconds.clamp(0, 0.2) * 6);
+    final share = still ? 1.0 : 1 - math.exp(-seconds.clamp(0, 0.2) * 6);
     final lat = target.latitude - camera.center.latitude, lng = target.longitude - camera.center.longitude;
     final dz = zoom - camera.zoom;
     if (lat.abs() < 1e-7 && lng.abs() < 1e-7 && dz.abs() < 0.001) return;

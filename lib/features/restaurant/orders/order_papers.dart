@@ -25,7 +25,7 @@ Future<void> showReceipt(BuildContext context, Order order) => showGSheet<void>(
         Text(
           context.tr(
             'Legal name and VAT number: still missing',
-            'Rechtlicher Name und MWST-Nummer: fehlen noch',
+            'Firmenname und MWST-Nummer: fehlen noch',
           ),
           style: small,
         ),
@@ -36,7 +36,7 @@ Future<void> showReceipt(BuildContext context, Order order) => showGSheet<void>(
         _Sum(context.tr('Dishes', 'Gerichte'), order.subtotal),
         if (order.deliveryFee > 0) _Sum(context.tr('Delivery fee', 'Liefergebühr'), order.deliveryFee),
         if (order.smallOrderFee > 0)
-          _Sum(context.tr('Small order fee', 'Mindermengenzuschlag'), order.smallOrderFee),
+          _Sum(context.tr('Small order fee', 'Kleinmengenzuschlag'), order.smallOrderFee),
         if (order.tip > 0) _Sum(context.tr('Tip', 'Trinkgeld'), order.tip),
         if (order.refund > 0)
           _Sum(context.tr('Refund for alcohol', 'Rückzahlung für Alkohol'), -order.refund),
@@ -60,7 +60,7 @@ Future<void> showReceipt(BuildContext context, Order order) => showGSheet<void>(
     );
   },
   footer: (context) => GButton(
-    context.tr('Send by mail', 'Per Mail senden'),
+    context.tr('Send by email', 'Per Mail senden'),
     kind: GButtonKind.soft,
     icon: Icons.mail_outline_rounded,
     onPressed: () => showOutside(
@@ -68,8 +68,8 @@ Future<void> showReceipt(BuildContext context, Order order) => showGSheet<void>(
       title: context.tr('Send the receipt', 'Beleg senden'),
       icon: Icons.mail_outline_rounded,
       message: context.tr(
-        'The receipt goes to your office address as a PDF here.',
-        'Hier geht der Beleg als PDF an deine Büroadresse.',
+        'In the finished app the receipt goes to your office address as a PDF.',
+        'In der fertigen App geht der Beleg als PDF an deine Büroadresse.',
       ),
     ),
   ),
@@ -118,8 +118,8 @@ Future<void> showSlip(BuildContext context, Order order) => showGSheet<void>(
       title: context.tr('Print the slip', 'Zettel drucken'),
       icon: Icons.print_outlined,
       message: context.tr(
-        'The slip printer in your kitchen prints this here.',
-        'Hier druckt der Bondrucker in deiner Küche diesen Zettel.',
+        'In the finished app the printer in your kitchen prints this slip.',
+        'In der fertigen App druckt der Bondrucker in deiner Küche diesen Zettel.',
       ),
     ),
   ),

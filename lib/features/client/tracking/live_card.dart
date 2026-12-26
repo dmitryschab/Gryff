@@ -49,7 +49,7 @@ class LiveCard extends StatelessWidget {
                       ? story.title
                       : context.tr(
                           'Enjoy your meal! How was it?',
-                          'En Guete! Wie war es?',
+                          'E Guete! Wie war es?',
                         ),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,

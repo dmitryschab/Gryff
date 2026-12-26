@@ -36,7 +36,7 @@ class PriceList extends StatelessWidget {
           PriceLine(context.tr('Delivery', 'Lieferung'), order.deliveryFee),
         if (order.smallOrderFee > 0) ...[
           PriceLine(
-            context.tr('Small order fee', 'Zuschlag kleine Bestellung'),
+            context.tr('Small order fee', 'Kleinmengenzuschlag'),
             order.smallOrderFee,
           ),
           if (explain && gap > 0)

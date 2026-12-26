@@ -108,7 +108,7 @@ class _AddressPickerState extends State<_AddressPicker> {
                 child: Text(
                   context.tr(
                     'We cannot find “${_query.trim()}” in Basel. Check the spelling or set the pin on the map.',
-                    '«${_query.trim()}» finden wir in Basel nicht. Prüf die Schreibweise oder setz den Punkt auf der Karte.',
+                    '«${_query.trim()}» finden wir in Basel nicht. Prüf die Schreibweise oder setz den Pin auf der Karte.',
                   ),
                   style: GText.body.secondary(context),
                 ),

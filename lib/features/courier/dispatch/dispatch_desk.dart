@@ -104,7 +104,7 @@ class _DispatchDeskState extends State<DispatchDesk> {
                     child: ClipRRect(borderRadius: GRadius.cardAll, child: map),
                   ),
                 ),
-              SectionHeader(context.tr('Running deliveries', 'Laufende Lieferungen')),
+              SectionHeader(context.tr('Deliveries under way', 'Laufende Lieferungen')),
               if (jobs.isEmpty) _Quiet(context.tr('Nobody is on a delivery.', 'Niemand ist unterwegs.')),
               GRowGroup(
                 indent: 82,
@@ -226,14 +226,14 @@ class _Totals extends StatelessWidget {
           children: [
             number(
               chf(turnover),
-              context.tr('from restaurants, at fixed prices', 'von Restaurants, zu Festpreisen'),
+              context.tr('from restaurants, at fixed prices', 'von Restaurants, zu Fixpreisen'),
             ),
             const SizedBox(height: GSpace.l),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(child: number('${done.length}', context.tr('delivered', 'geliefert'))),
-                Expanded(child: number('$running', context.tr('running', 'laufend'))),
+                Expanded(child: number('$running', context.tr('under way', 'unterwegs'))),
                 Expanded(child: number('$onDuty', context.tr('on duty', 'im Dienst'))),
               ],
             ),
@@ -267,7 +267,7 @@ class _DeskSettings extends StatelessWidget {
             for (final (i, zone) in Pricing.partnerZones.indexed)
               GRow(
                 title: i == Pricing.partnerZones.length - 1
-                    ? context.tr('Longer', 'Weiter')
+                    ? context.tr('Longer trips', 'Längere Wege')
                     : context.tr('Up to ${zone.km} km', 'Bis ${zone.km} km'),
                 trailing: Text(chf(zone.price), style: GText.number),
               ),

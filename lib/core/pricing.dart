@@ -36,12 +36,13 @@ abstract final class Pricing {
   static const vatStandard = 0.081;
 
   /// VAT contained in an order, keyed by rate. Delivery and small order fee
-  /// follow the dishes, split by value. The tip carries none.
+  /// follow the dishes, split by value. The tip carries none, and neither does
+  /// alcohol that went back.
   static Map<double, double> vatIncluded(Order order) {
     if (order.subtotal <= 0) return const {};
     final share = 1 + (order.deliveryFee + order.smallOrderFee) / order.subtotal;
     final drinks = order.lines.where((l) => l.dish.alcohol > 0).fold<double>(0, (sum, l) => sum + l.total);
-    final alcohol = drinks * share;
+    final alcohol = drinks * share - order.refund;
     final food = (order.subtotal - drinks) * share;
     return {
       if (food > 0) vatFood: food * vatFood / (1 + vatFood),

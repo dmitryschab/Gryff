@@ -141,8 +141,8 @@ class _CourierFormState extends State<_CourierForm> {
     else
       NoteBox(
         context.tr(
-          '${courier.name} has a delivery right now. You can remove people once it is done.',
-          '${courier.name} hat gerade eine Lieferung. Danach kannst du Leute entfernen.',
+          '${courier.name} has a delivery right now. You can remove ${courier.name} once it is done.',
+          '${courier.name} hat gerade eine Lieferung. Danach kannst du ${courier.name} entfernen.',
         ),
       ),
   ];
@@ -207,8 +207,8 @@ class _Invite extends StatelessWidget {
           icon: Icons.sms_outlined,
           value: courier.phone,
           message: context.tr(
-            'Your message app opens here with the code, ready to send.',
-            'Hier öffnet sich deine Nachrichten-App mit dem fertigen Code.',
+            'In the finished app your messages open here with the code, ready to send.',
+            'In der fertigen App öffnet sich hier deine Nachrichten-App mit dem Code.',
           ),
         ),
       ),

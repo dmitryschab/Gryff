@@ -13,12 +13,12 @@ Future<void> showCallSheet(BuildContext context, String name, {bool hidden = fal
   builder: (context) => Text(
     hidden
         ? context.tr(
-            'Your phone dials now. The call runs through ${Brand.name}, so neither of you sees the other number. It works until the food is delivered.',
-            'Dein Telefon wählt jetzt. Der Anruf läuft über ${Brand.name}, darum sieht niemand die Nummer des anderen. Das geht, bis das Essen geliefert ist.',
+            'This is a demo, so nothing rings. In the finished app the call runs through ${Brand.name}, so neither of you sees the other number. It works until the food is delivered.',
+            'Das ist eine Demo, darum klingelt nichts. In der fertigen App läuft der Anruf über ${Brand.name}, darum sieht niemand die Nummer des anderen. Das geht, bis das Essen geliefert ist.',
           )
         : context.tr(
-            'Your phone dials $name now. The map keeps running in the background.',
-            'Dein Telefon wählt jetzt $name. Die Karte läuft im Hintergrund weiter.',
+            'This is a demo, so nothing rings. In the finished app you call $name from here and the map keeps running.',
+            'Das ist eine Demo, darum klingelt nichts. In der fertigen App rufst du $name von hier aus an und die Karte läuft weiter.',
           ),
     style: GText.body,
   ),
@@ -78,10 +78,10 @@ String _title(BuildContext context, _Problem choice) => switch (choice) {
   _Problem.kitchen => context.tr('The kitchen takes too long', 'Die Küche braucht zu lange'),
   _Problem.place => context.tr('I cannot find the restaurant', 'Ich finde das Restaurant nicht'),
   _Problem.door => context.tr('I cannot find the address', 'Ich finde die Adresse nicht'),
-  _Problem.nobody => context.tr('Nobody opens', 'Niemand öffnet'),
+  _Problem.nobody => context.tr('Nobody answers the door', 'Niemand öffnet'),
   _Problem.food => context.tr('Something spilled or is missing', 'Etwas ist ausgelaufen oder fehlt'),
   _Problem.accident => context.tr('Breakdown or accident', 'Panne oder Unfall'),
-  _Problem.control => context.tr('Police or other control', 'Polizei oder andere Kontrolle'),
+  _Problem.control => context.tr('Police or other check', 'Polizei oder andere Kontrolle'),
   _Problem.giveBack => context.tr('Give the delivery back', 'Lieferung zurückgeben'),
 };
 
@@ -95,7 +95,7 @@ Future<void> _showHelp(BuildContext context, Order order, _Problem choice, VoidC
   final text = switch (choice) {
     _Problem.kitchen => context.tr(
       'Waiting is working time. If it does not suit you, give the delivery back.',
-      'Warten ist Arbeitszeit. Wenn es dir nicht passt, gib die Lieferung zurück.',
+      'Warten ist Arbeitszeit. Wenn es für dich nicht geht, gib die Lieferung zurück.',
     ),
     _Problem.place => context.tr(
       '${restaurant.address}. If you stand there and see no door, call the restaurant.',

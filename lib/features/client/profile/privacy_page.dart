@@ -23,7 +23,7 @@ class PrivacyPage extends StatelessWidget {
       icon: Icons.download_rounded,
       title: context.tr('Your data', 'Deine Daten'),
       text: context.tr(
-        'This is a demo, so there is no file. In the finished app it arrives by mail.',
+        'This is a demo, so there is no file. In the finished app it arrives by email.',
         'Das ist eine Demo, darum gibt es keine Datei. In der fertigen App kommt sie per Mail.',
       ),
     );
@@ -75,13 +75,13 @@ class PrivacyPage extends StatelessWidget {
             child: Text(
               context.tr(
                 'The restaurant and whoever brings your food get only what they need for your order.',
-                'Das Restaurant und wer dein Essen bringt bekommen nur, was sie für deine Bestellung brauchen.',
+                'Das Restaurant und wer dein Essen bringt, bekommen nur, was sie für deine Bestellung brauchen.',
               ),
               style: GText.body.secondary(context),
             ),
           ),
           GSwitchRow(
-            title: context.tr('News by mail', 'Neuigkeiten per Mail'),
+            title: context.tr('News by email', 'Neuigkeiten per Mail'),
             subtitle: context.tr(
               'New restaurants in Basel, at most once a week',
               'Neue Restaurants in Basel, höchstens einmal pro Woche',

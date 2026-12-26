@@ -63,8 +63,8 @@ class EndedView extends StatelessWidget {
                               'Du bezahlst nichts.',
                             )
                           : context.tr(
-                              'You pay nothing. ${amount(order.total)} goes back to you with ${order.pay.label(context)}.',
-                              'Du bezahlst nichts. ${amount(order.total)} gehen mit ${order.pay.label(context)} an dich zurück.',
+                              'You pay nothing. ${amount(order.total)} goes back to you the way you paid.',
+                              'Du bezahlst nichts. ${amount(order.total)} gehen auf demselben Weg an dich zurück.',
                             ),
                       style: GText.body.secondary(context),
                     ),

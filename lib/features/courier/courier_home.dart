@@ -8,6 +8,7 @@ import '../../core/store.dart';
 import '../../ui/kit.dart';
 import '../../ui/map/gryff_map.dart';
 import 'hours_page.dart';
+import 'parts/courier_page.dart';
 import 'parts/road_layout.dart';
 import 'parts/road_map.dart';
 import 'parts/words.dart';
@@ -54,7 +55,7 @@ class _CourierHomeState extends State<CourierHome> {
     if (job != null && job.id != gone?.id) {
       _done = null;
       _notice = null;
-      if (job.courierState == CourierState.offered) HapticFeedback.heavyImpact();
+      if (job.courierState == CourierState.offered && store.role == AppRole.courier) HapticFeedback.heavyImpact();
     }
     if (gone != null && job?.id != gone.id && !_byMe) {
       if (_state == CourierState.offered) {
@@ -63,6 +64,9 @@ class _CourierHomeState extends State<CourierHome> {
         _notice = _Notice.withdrawn;
       }
     }
+    // Help for a delivery that somebody else has ended or picked up makes no sense any more.
+    final pickedUp = job?.courierState == CourierState.toCustomer && _state != CourierState.toCustomer;
+    if (gone != null && _state != CourierState.offered && (job?.id != gone.id || pickedUp)) closePages(context);
     _byMe = false;
     _job = job;
     _state = job?.courierState ?? CourierState.none;
@@ -248,7 +252,7 @@ enum _Notice {
   String text(BuildContext context) => switch (this) {
     ranOut => context.tr(
       'The time for that one ran out. No problem, another one will come.',
-      'Die Zeit dafür ist abgelaufen. Kein Problem, es kommt wieder eine.',
+      'Die Zeit für diese Anfrage ist abgelaufen. Kein Problem, es kommt wieder eine.',
     ),
     withdrawn => context.tr(
       'That delivery is no longer needed from you.',

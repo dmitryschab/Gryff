@@ -67,7 +67,7 @@ class OrderItems extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: Text(
-              context.tr('and $hidden more', 'und $hidden weitere'),
+              context.tr('and $hidden more', 'und noch $hidden'),
               style: small.secondary(context),
             ),
           ),

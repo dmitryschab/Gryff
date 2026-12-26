@@ -117,8 +117,8 @@ class _Minutes extends StatelessWidget {
         final minutes = wholeMinutes(store.etaOf(order));
         return Semantics(
           label: context.tr(
-            'About $minutes minutes left',
-            'Noch etwa $minutes Minuten',
+            'About $minutes ${minutes == 1 ? 'minute' : 'minutes'} left',
+            'Noch etwa $minutes ${minutes == 1 ? 'Minute' : 'Minuten'}',
           ),
           excludeSemantics: true,
           child: FittedBox(

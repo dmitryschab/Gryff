@@ -182,7 +182,8 @@ Do not add automatic assignment, ratings of people, or counters for declined job
 
 `dispatchOptions(order)` returns everybody who can be asked, with time, price and a `Hurdle` when it is not
 possible right now: off duty, busy, declined, or a motor vehicle in the car-free inner city outside
-Monday to Saturday, 5 to 11.
+Monday to Saturday, 5 to 11. When nobody is left to ask, those who said no can be asked again after 30 seconds
+(`GryffStore.askAgainAfter`), so that no order is stuck.
 
 A person in the courier role plays a courier (`beCourier`) or the dispatcher of a partner company
 (`beDispatcher`). `DemoDirector` plays everybody else.

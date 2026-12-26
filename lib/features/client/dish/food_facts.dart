@@ -131,14 +131,14 @@ class AgeNote extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                context.tr('Alcohol, from $age', 'Alkohol, ab $age'),
+                context.tr('Alcohol, $age+', 'Alkohol, ab $age'),
                 style: GText.bodyStrong,
               ),
               Text(
                 pickup
                     ? context.tr(
                         'Your ID is checked at the counter. Without a valid ID the restaurant keeps the alcohol and you get that money back.',
-                        'Am Tresen wird dein Ausweis geprüft. Ohne gültigen Ausweis behält das Restaurant den Alkohol und du bekommst das Geld dafür zurück.',
+                        'An der Theke wird dein Ausweis geprüft. Ohne gültigen Ausweis behält das Restaurant den Alkohol und du bekommst das Geld dafür zurück.',
                       )
                     : context.tr(
                         'Your ID is checked at the door. Without a valid ID the alcohol goes back and you get that money back.',

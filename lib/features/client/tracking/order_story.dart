@@ -35,7 +35,7 @@ class OrderStory {
           return OrderStory(
             title,
             tr(
-              'We tell you when it is ready.',
+              'We will tell you when it is ready.',
               'Wir melden uns, sobald du es holen kannst.',
             ),
           );
@@ -61,7 +61,7 @@ class OrderStory {
             own
                 ? tr(
                     '$name is waiting for it at the counter',
-                    '$name wartet am Tresen darauf',
+                    '$name wartet an der Theke darauf',
                   )
                 : tr(
                     '$name from $from is at the restaurant',
@@ -82,7 +82,7 @@ class OrderStory {
                   'Halte deinen Ausweis bereit, es ist Alkohol dabei.',
                 )
               : tr(
-                  'You see the way on the map until your food is there.',
+                  'Follow the ride on the map until your food is there.',
                   'Bis dein Essen da ist, siehst du den Weg auf der Karte.',
                 ),
         );
@@ -104,7 +104,7 @@ class OrderStory {
                   'Your food is put down in front of the door.',
                   'Dein Essen wird vor die Tür gestellt.',
                 )
-              : tr('Enjoy your meal!', 'En Guete!'),
+              : tr('Enjoy your meal!', 'E Guete!'),
         );
       case OrderPhase.readyForPickup:
         return OrderStory(
@@ -112,11 +112,11 @@ class OrderStory {
           o.minAge > 0
               ? tr(
                   'Say number ${o.number} at the counter and show your ID.',
-                  'Nenn am Tresen die Nummer ${o.number} und zeig deinen Ausweis.',
+                  'Nenn an der Theke die Nummer ${o.number} und zeig deinen Ausweis.',
                 )
               : tr(
                   'Say number ${o.number} at the counter.',
-                  'Nenn am Tresen die Nummer ${o.number}.',
+                  'Nenn an der Theke die Nummer ${o.number}.',
                 ),
         );
       case OrderPhase.delivered:

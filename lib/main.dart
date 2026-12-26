@@ -40,7 +40,14 @@ class GryffApp extends StatelessWidget {
           title: 'Gryff',
           debugShowCheckedModeBanner: false,
           theme: gryffTheme(),
-          builder: (context, child) => MediaQuery.withClampedTextScaling(maxScaleFactor: 1.5, child: child!),
+          builder: (context, child) {
+            final media = MediaQuery.of(context);
+            return MediaQuery(
+              // iPhones say "reduce motion" in a flag of its own.
+              data: media.copyWith(disableAnimations: media.disableAnimations || media.reduceMotion),
+              child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.5, child: child!),
+            );
+          },
           home: const AppShell(),
         ),
       ),

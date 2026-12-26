@@ -103,7 +103,7 @@ class RequestFacts extends StatelessWidget {
       children: [
         fact(
           Icons.sell_outlined,
-          context.tr('${chf(price)}, fixed price', '${chf(price)}, Festpreis'),
+          context.tr('${chf(price)}, fixed price', '${chf(price)}, Fixpreis'),
           style: GText.heading,
         ),
         Beat(
@@ -129,7 +129,7 @@ class RequestFacts extends StatelessWidget {
           [
             itemsLabel(context, order.itemCount),
             if (order.minAge > 0)
-              context.tr('check ID from ${order.minAge}', 'Ausweis prüfen ab ${order.minAge}'),
+              context.tr('check ID, ${order.minAge}+', 'Ausweis prüfen ab ${order.minAge}'),
             if (order.pay == PayWith.cash) context.tr('customer pays cash', 'Zahlung bar'),
           ].join(', '),
         ),
@@ -137,8 +137,8 @@ class RequestFacts extends StatelessWidget {
           zone ? Icons.do_not_disturb_on_outlined : Icons.directions_car_outlined,
           zone
               ? context.tr(
-                  'Car-free inner city. Cars and scooters only Monday to Saturday from 5 to 11. A bike can always go.',
-                  'Autofreie Innenstadt. Autos und Roller nur Montag bis Samstag von 5 bis 11. Mit dem Velo geht es immer.',
+                  'Car-free inner city. Cars and scooters only Monday to Saturday from 5 to 11 am. A bike can always go.',
+                  'Autofreie Innenstadt. Autos und Roller nur Montag bis Samstag von 5 bis 11 Uhr. Mit dem Velo geht es immer.',
                 )
               : context.tr('Any vehicle can get there', 'Mit jedem Fahrzeug erreichbar'),
         ),

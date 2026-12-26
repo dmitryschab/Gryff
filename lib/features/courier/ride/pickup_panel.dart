@@ -187,7 +187,7 @@ class _BagRow extends StatelessWidget {
             if (line.dish.alcohol > 0) ...[
               const SizedBox(width: GSpace.s),
               StatusTag(
-                context.tr('from ${line.dish.alcohol}', 'ab ${line.dish.alcohol}'),
+                context.tr('${line.dish.alcohol}+', 'ab ${line.dish.alcohol}'),
                 icon: Icons.badge_outlined,
               ),
             ],

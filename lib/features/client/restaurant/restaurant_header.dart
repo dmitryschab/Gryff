@@ -163,7 +163,7 @@ class RestaurantHeader extends SliverPersistentHeaderDelegate {
                 '${r.rating.toStringAsFixed(1)} (${r.ratingCount})',
                 maxLines: 1,
                 semanticsLabel: context.tr(
-                  'Rated ${r.rating} of 5 by ${r.ratingCount} customers',
+                  'Rated ${r.rating} out of 5 by ${r.ratingCount} customers',
                   'Bewertung ${r.rating} von 5 aus ${r.ratingCount} Stimmen',
                 ),
                 style: GText.smallStrong.onPlate,

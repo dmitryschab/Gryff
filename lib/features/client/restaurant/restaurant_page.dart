@@ -210,11 +210,11 @@ class _RestaurantPageState extends State<RestaurantPage> {
               ? null
               : GryffScope.of(context).draft.pickup
               ? context.tr(
-                  'From $age. Your ID is checked at the counter.',
-                  'Ab $age. Am Tresen wird dein Ausweis geprüft.',
+                  '$age+ only. Your ID is checked at the counter.',
+                  'Ab $age. An der Theke wird dein Ausweis geprüft.',
                 )
               : context.tr(
-                  'From $age. Your ID is checked at the door.',
+                  '$age+ only. Your ID is checked at the door.',
                   'Ab $age. An der Tür wird dein Ausweis geprüft.',
                 ),
         ),

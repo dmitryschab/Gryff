@@ -49,5 +49,5 @@ Future<void> showCall(BuildContext context, {required String name, required Stri
   title: context.tr('Call $name', '$name anrufen'),
   icon: Icons.call_rounded,
   value: phone,
-  message: context.tr('Your phone dials this number here.', 'Hier wählt dein Telefon diese Nummer.'),
+  message: context.tr('In the finished app your phone dials this number.', 'In der fertigen App wählt dein Telefon diese Nummer.'),
 );

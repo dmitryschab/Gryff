@@ -35,7 +35,7 @@ class SettingsPage extends StatelessWidget {
             ),
             GRow(
               icon: Icons.badge_outlined,
-              title: context.tr('Legal name and VAT number', 'Rechtlicher Name und MWST-Nummer'),
+              title: context.tr('Legal name and VAT number', 'Firmenname und MWST-Nummer'),
               subtitle: context.tr(
                 'They go on every receipt, because you are the seller. We enter them together before you go live.',
                 'Sie stehen auf jedem Beleg, denn du bist der Verkäufer. Wir tragen sie zusammen ein, bevor du startest.',

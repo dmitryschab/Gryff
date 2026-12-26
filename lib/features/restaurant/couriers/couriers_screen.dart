@@ -154,7 +154,7 @@ String doingNow(BuildContext context, GryffStore store, Courier c, DateTime now)
       'Hat deine Anfrage für Bestellung $n',
     ),
     CourierState.toRestaurant => context.tr(
-      'Fetches order $n, here in $left',
+      'Picks up order $n, here in $left',
       'Holt Bestellung $n, in $left hier',
     ),
     CourierState.atRestaurant => context.tr('Is here for order $n', 'Ist hier für Bestellung $n'),
@@ -275,9 +275,9 @@ class _RunningMap extends StatelessWidget {
           child: Align(
             alignment: Alignment.centerLeft,
             child: MapPill(switch (n) {
-              0 => context.tr('No delivery is running', 'Keine Lieferung läuft'),
-              1 => context.tr('1 delivery is running', '1 Lieferung läuft'),
-              _ => context.tr('$n deliveries are running', '$n Lieferungen laufen'),
+              0 => context.tr('No delivery under way', 'Keine Lieferung unterwegs'),
+              1 => context.tr('1 delivery under way', '1 Lieferung unterwegs'),
+              _ => context.tr('$n deliveries under way', '$n Lieferungen unterwegs'),
             }),
           ),
         ),

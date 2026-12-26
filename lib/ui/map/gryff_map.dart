@@ -454,12 +454,8 @@ class _RideLayerState extends State<RideLayer>
   void _tick(Duration _) {
     final now = DateTime.now();
     final done = widget.ride.isDoneAt(now);
-    // With "reduce motion" the vehicle moves on once a second.
-    if (!done &&
-        MediaQuery.disableAnimationsOf(context) &&
-        now.difference(_now) < const Duration(seconds: 1)) {
-      return;
-    }
+    // With "reduce motion" the vehicle moves on with every new second.
+    if (!done && MediaQuery.disableAnimationsOf(context) && now.second == _now.second) return;
     if (done) _ticker.stop();
     setState(() => _now = now);
   }

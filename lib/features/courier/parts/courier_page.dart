@@ -3,6 +3,11 @@ import '../../../core/models.dart';
 import '../../../core/store.dart';
 import '../../../ui/kit.dart';
 
+/// Back to the map, for whatever is open and belongs to somebody or something else by now.
+void closePages(BuildContext context) => WidgetsBinding.instance.addPostFrameCallback((_) {
+  if (context.mounted) Navigator.of(context).popUntil((route) => route.isFirst);
+});
+
 /// A page above the map: a way back, a title, content. An offer that comes in
 /// meanwhile shows up at the lower edge.
 class CourierPage extends StatelessWidget {

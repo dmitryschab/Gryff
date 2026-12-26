@@ -159,8 +159,8 @@ class _IdCheck extends StatelessWidget {
           const SizedBox(height: GSpace.m),
           Text(
             context.tr(
-              'For alcohol from ${order.minAge}. Passport, ID card, residence permit or driving licence. Compare the photo.',
-              'Für Alkohol ab ${order.minAge}. Pass, Identitätskarte, Ausländerausweis oder Führerausweis. Foto vergleichen.',
+              'Minimum age ${order.minAge}. Passport, ID card, residence permit or driving licence. Compare the photo.',
+              'Mindestalter ${order.minAge}. Pass, Identitätskarte, Ausländerausweis oder Führerausweis. Foto vergleichen.',
             ),
             style: GText.body.copyWith(color: p.secondary),
           ),

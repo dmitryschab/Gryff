@@ -67,7 +67,7 @@ class Rating extends StatelessWidget {
     final p = context.palette;
     final number = value.toStringAsFixed(1);
     return Semantics(
-      label: context.tr('Rated $number of 5', 'Bewertung $number von 5'),
+      label: context.tr('Rated $number out of 5', 'Bewertung $number von 5'),
       excludeSemantics: true,
       child: Row(
         mainAxisSize: MainAxisSize.min,

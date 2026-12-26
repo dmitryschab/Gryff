@@ -241,9 +241,9 @@ class _WayThere extends StatelessWidget {
             onPressed: () => showOutside(
               context,
               icon: Icons.map_outlined,
-              title: context.tr('The way to ${r.name}', 'Der Weg zu ${r.name}'),
+              title: context.tr('Directions to ${r.name}', 'Der Weg zu ${r.name}'),
               text: context.tr(
-                'This is a demo, so you stay here. In the finished app your maps app opens with the way to ${r.address}.',
+                'This is a demo, so you stay here. In the finished app your maps app opens with directions to ${r.address}.',
                 'Das ist eine Demo, darum bleibst du hier. In der fertigen App öffnet sich deine Karten-App mit dem Weg zu ${r.address}.',
               ),
             ),

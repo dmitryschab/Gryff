@@ -6,6 +6,7 @@ import 'package:gryff/core/geo/basel_geo.dart';
 import 'package:gryff/core/models.dart';
 import 'package:gryff/core/store.dart';
 import 'package:gryff/features/courier/courier_app.dart';
+import 'package:gryff/features/courier/parts/words.dart';
 import 'package:gryff/features/shell/app_shell.dart';
 import 'package:gryff/ui/kit.dart';
 
@@ -28,6 +29,17 @@ void main() {
     store = GryffStore(restaurants: restaurants, geo: geo, clock: () => DateTime.now().add(later))
       ..role = AppRole.courier
       ..autopilot = false;
+  });
+
+  test('German street names bend after "zur" and "zum"', () {
+    expect(zurStrasse('Clarastrasse'), 'zur Clarastrasse');
+    expect(zurStrasse('Mittlere Strasse'), 'zur Mittleren Strasse');
+    expect(zurStrasse('Lange Gasse'), 'zur Langen Gasse');
+    expect(zurStrasse('Freie Strasse'), 'zur Freien Strasse');
+    expect(zurStrasse('Unterer Rheinweg'), 'zum Unteren Rheinweg');
+    expect(zurStrasse('Hohe Winde-Strasse'), 'zur Hohe Winde-Strasse');
+    expect(zurStrasse('Am Krayenrain'), 'Richtung Am Krayenrain');
+    expect(zurStrasse('An der hohlen Gasse'), 'Richtung An der hohlen Gasse');
   });
 
   Future<void> settle(WidgetTester tester) => pumpFor(tester, const Duration(milliseconds: 600));
@@ -329,7 +341,7 @@ void main() {
     store.acceptOffer(order);
     await settle(tester);
     await tap(tester, 'Problem?');
-    await tap(tester, 'Police or other control');
+    await tap(tester, 'Police or other check');
     expect(find.text('works for City Cars'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.close_rounded));
     await settle(tester);

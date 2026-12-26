@@ -9,13 +9,19 @@ String doorOf(Place place) => place.line.split(',').first.trim();
 /// The street without its number. All a courier learns before accepting.
 String streetOf(Place place) => doorOf(place).replaceFirst(RegExp(r'\s+\d+\s*[a-zA-Z]?$'), '');
 
-/// "zur Clarastrasse", "zum Burgweg". Only German needs it.
+/// "zur Clarastrasse", "zum Burgweg", "zur Mittleren Strasse". Only German needs it.
 String zurStrasse(String street) {
+  // "Am Krayenrain" brings its own preposition.
+  if (RegExp(r'^(Am|An|Auf|Im|In|Hinter|Ob) ').hasMatch(street)) return 'Richtung $street';
   final name = street.toLowerCase();
+  final bent = street.replaceFirstMapped(
+    RegExp(r'^(Alte|Neue|Freie|Lange|Grosse|Kleine|Weisse|Mittlere|Obere|Untere|Innere|Aeussere|Äussere|Vordere|Hintere)r? '),
+    (m) => '${m[1]}n ',
+  );
   if (RegExp(r'(strasse|gasse|allee|anlage|passage|promenade|vorstadt|brücke)$').hasMatch(name)) {
-    return 'zur $street';
+    return 'zur $bent';
   }
-  if (RegExp(r'(weg|platz|graben|ring|rain|quai|berg|steg)$').hasMatch(name)) return 'zum $street';
+  if (RegExp(r'(weg|platz|graben|ring|rain|quai|berg|steg)$').hasMatch(name)) return 'zum $bent';
   return 'Richtung $street';
 }
 

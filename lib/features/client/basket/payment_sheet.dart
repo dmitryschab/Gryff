@@ -25,7 +25,7 @@ Future<void> choosePayment(BuildContext context) => showGSheet<void>(
             subtitle: pay == PayWith.cash
                 ? context.tr(
                     'To the courier or at the counter',
-                    'Beim Kurier oder am Tresen',
+                    'Beim Kurier oder an der Theke',
                   )
                 : null,
             selected: store.payWith == pay,

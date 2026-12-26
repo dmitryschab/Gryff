@@ -56,7 +56,7 @@ Future<void> showRestaurantInfo(
                 'Öffnungszeiten noch nicht angegeben',
               ),
           store.isOpen(r.id)
-              ? context.tr('Takes orders now', 'Nimmt gerade Bestellungen an')
+              ? context.tr('Taking orders now', 'Nimmt gerade Bestellungen an')
               : context.tr('Closed right now', 'Gerade geschlossen'),
         ),
         _fact(

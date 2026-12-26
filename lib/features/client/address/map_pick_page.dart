@@ -95,7 +95,7 @@ class _MapPickPageState extends State<MapPickPage> {
               children: [
                 Text(
                   context.tr(
-                    'Move the map until the pin stands at your door.',
+                    'Move the map until the pin is at your door.',
                     'Schieb die Karte, bis der Pin vor deiner Tür steht.',
                   ),
                   style: GText.small.secondary(context),

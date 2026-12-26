@@ -20,8 +20,8 @@ class NumbersScreen extends StatelessWidget {
     final past = [_Week(week), _Shares(week)];
     final note = NoteBox(
       context.tr(
-        'This is a demo. The six days before today are made-up samples. Today counts the orders on your board, five of them were there from the start.',
-        'Das ist eine Demo. Die sechs Tage vor heute sind erfundene Beispiele. Heute zählt die Bestellungen auf deiner Übersicht, fünf davon waren von Anfang an da.',
+        'This is a demo. The six days before today are made-up samples. “Today” counts your orders in this demo, five of them were there from the start.',
+        'Das ist eine Demo. Die sechs Tage vor heute sind erfundene Beispiele. «Heute» zählt deine Bestellungen in dieser Demo, fünf davon waren von Anfang an da.',
       ),
       tone: GTone.strong,
     );
@@ -58,7 +58,7 @@ class _Today extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final sales = done.fold<double>(0, (sum, o) => sum + o.subtotal);
+    final sales = done.fold<double>(0, (sum, o) => sum + o.subtotal - o.refund);
     final n = done.length;
     final prep = n == 0 ? null : done.fold<int>(0, (sum, o) => sum + o.prepMinutes) / n;
     return GCard(
@@ -136,7 +136,7 @@ class _WhoDelivered extends StatelessWidget {
           const SizedBox(height: 14),
           if (rides.isEmpty)
             Text(
-              context.tr('No finished delivery yet.', 'Noch keine Lieferung beendet.'),
+              context.tr('No finished delivery yet.', 'Noch keine Lieferung abgeschlossen.'),
               style: GText.body.secondary(context),
             )
           else ...[

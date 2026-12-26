@@ -230,7 +230,7 @@ void main() {
     await tap(tester, find.byType(BasketBar));
     await tap(tester, find.text('Go to checkout'));
     expect(find.byType(CheckoutPage), findsOneWidget);
-    expect(find.text('Alcohol, from 16'), findsOneWidget);
+    expect(find.text('Alcohol, 16+'), findsOneWidget);
     await tap(tester, find.textContaining('Order and pay'));
     await pass(tester, const Duration(seconds: 1));
     expect(store.myLiveOrder!.leaveAtDoor, isFalse);
@@ -355,7 +355,7 @@ void main() {
     await tap(tester, find.text('Go to checkout'));
     store.setSoldOut('kiatoria_bali', true);
     await pass(tester, const Duration(milliseconds: 500));
-    expect(find.textContaining('has just sold out'), findsOneWidget);
+    expect(find.textContaining('Just sold out'), findsOneWidget);
     await tester.tap(find.textContaining('Order and pay'));
     await pass(tester, const Duration(seconds: 2));
     expect(store.myLiveOrder, isNull);

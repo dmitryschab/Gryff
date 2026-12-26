@@ -79,6 +79,8 @@ class GField extends StatelessWidget {
       onChanged: onChanged,
       onFieldSubmitted: onSubmitted,
       onTap: onTap,
+      // The number pad of an iPhone has no key that closes it.
+      onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
       readOnly: readOnly,
       enabled: enabled,
       autofocus: autofocus,

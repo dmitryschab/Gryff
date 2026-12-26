@@ -145,11 +145,11 @@ class _Closed extends StatelessWidget {
                 hoursOf(r) == null
                     ? context.tr(
                         'You can look at the menu. Orders are not possible at the moment.',
-                        'Du kannst die Karte anschauen. Bestellen geht im Moment nicht.',
+                        'Du kannst die Speisekarte anschauen. Bestellen geht im Moment nicht.',
                       )
                     : context.tr(
                         'You can look at the menu. Usual hours: ${hoursOf(r)}',
-                        'Du kannst die Karte anschauen. Übliche Zeiten: ${hoursOf(r)}',
+                        'Du kannst die Speisekarte anschauen. Übliche Zeiten: ${hoursOf(r)}',
                       ),
                 style: GText.small.secondary(context),
               ),

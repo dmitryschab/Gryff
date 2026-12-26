@@ -90,7 +90,7 @@ class DiscoverScreen extends StatelessWidget {
                 ),
               ],
               SectionHeader(
-                context.tr('Quick to you', 'Schnell bei dir'),
+                context.tr('Quick to your door', 'Schnell bei dir'),
                 padding: const EdgeInsets.fromLTRB(20, 32, 20, 12),
               ),
               SideScroll(

@@ -16,9 +16,9 @@ String minimumLabel(BuildContext context, Restaurant r) => r.minOrder == 0
 /// An amount that stays in one piece where a button or a sentence breaks.
 String amount(num value) => chf(value).replaceAll(' ', '\u00A0');
 
-/// "From 16", for beer and wine wherever they are listed.
+/// "16+", for beer and wine wherever they are listed.
 String ageLabel(BuildContext context, int age) =>
-    context.tr('From $age', 'Ab $age');
+    context.tr('$age+', 'Ab $age');
 
 String deliveryLabel(BuildContext context, double fee) =>
     context.tr('Delivery ${chf(fee)}', 'Lieferung ${chf(fee)}');

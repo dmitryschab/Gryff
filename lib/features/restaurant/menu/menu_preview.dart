@@ -192,7 +192,7 @@ class _PreviewRow extends StatelessWidget {
                       if (gone) StatusTag(context.tr('Sold out', 'Ausverkauft'), tone: GTone.bad),
                       if (dish.alcohol > 0)
                         StatusTag(
-                          context.tr('From ${dish.alcohol}', 'Ab ${dish.alcohol}'),
+                          context.tr('${dish.alcohol}+', 'Ab ${dish.alcohol}'),
                           tone: GTone.strong,
                         ),
                     ],

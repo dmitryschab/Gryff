@@ -330,7 +330,7 @@ class _DishRow extends StatelessWidget {
                   Text(dish.name.of(context), style: GText.bodyStrong),
                   Text(
                     dish.alcohol > 0
-                        ? '${r.name}, ${context.tr('from ${dish.alcohol}', 'ab ${dish.alcohol}')}'
+                        ? '${r.name}, ${context.tr('${dish.alcohol}+', 'ab ${dish.alcohol}')}'
                         : r.name,
                     style: GText.small.secondary(context),
                   ),

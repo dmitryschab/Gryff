@@ -55,7 +55,7 @@ class OrdersScreen extends StatelessWidget {
                   ),
                 if (past.isNotEmpty) ...[
                   if (live.isNotEmpty)
-                    SectionHeader(context.tr('Before', 'Früher')),
+                    SectionHeader(context.tr('Earlier', 'Früher')),
                   for (final o in past) _Past(o, onOpen: () => onOpen(o)),
                 ],
               ],

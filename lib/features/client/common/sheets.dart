@@ -151,12 +151,12 @@ List<String> _legal(BuildContext context, LegalText which) => switch (which) {
       'Das Restaurant sieht deinen Namen, deine Adresse und deine Bestellung. Wer das Essen bringt, sieht die Adresse bis zur Übergabe.',
     ),
     context.tr(
-      'You get news by mail only if you switch it on.',
+      'You get news by email only if you switch it on.',
       'Neuigkeiten per Mail bekommst du nur, wenn du sie einschaltest.',
     ),
     context.tr(
-      'This demo keeps everything on this phone and forgets it when you reset it. The full privacy notice will stand here before the launch.',
-      'Diese Demo behält alles auf diesem Telefon und vergisst es beim Zurücksetzen. Vor dem Start steht hier die vollständige Datenschutzerklärung.',
+      'This demo keeps everything on this phone and forgets it when you close or reset it. The full privacy notice will stand here before the launch.',
+      'Diese Demo behält alles auf diesem Telefon und vergisst es beim Schliessen oder Zurücksetzen. Vor dem Start steht hier die vollständige Datenschutzerklärung.',
     ),
   ],
   LegalText.imprint => [

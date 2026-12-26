@@ -84,7 +84,7 @@ String payText(BuildContext context, Order order) => order.pay == PayWith.cash
     ? context.tr('Pays cash', 'Zahlt bar')
     : context.tr('Paid with ${order.pay.label(context)}', 'Bezahlt mit ${order.pay.label(context)}');
 
-String ageText(BuildContext context, int age) => context.tr('From $age, check ID', 'Ab $age, Ausweis prüfen');
+String ageText(BuildContext context, int age) => context.tr('$age+, check ID', 'Ab $age, Ausweis prüfen');
 
 /// The food still needs facts before the restaurant may go live.
 bool needsFacts(Dish dish) =>

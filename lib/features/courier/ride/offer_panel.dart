@@ -180,7 +180,7 @@ class OfferFacts extends StatelessWidget {
         if (order.minAge > 0)
           _Fact(
             Icons.badge_outlined,
-            context.tr('Check ID, from ${order.minAge}', 'Ausweis prüfen, ab ${order.minAge}'),
+            context.tr('Check ID, ${order.minAge}+', 'Ausweis prüfen, ab ${order.minAge}'),
           ),
       ],
     );

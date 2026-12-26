@@ -192,7 +192,7 @@ class _Vat extends StatelessWidget {
         row(
           context.tr('VAT rate', 'MWST-Satz'),
           context.tr('Amount', 'Betrag'),
-          context.tr('VAT in it', 'MWST darin'),
+          context.tr('VAT', 'MWST'),
         ),
         for (final MapEntry(key: rate, value: vat) in vatOf(order).entries)
           if (vat > 0.004)
@@ -213,21 +213,21 @@ class _Actions extends StatelessWidget {
     children: [
       GRow(
         icon: Icons.mail_outline_rounded,
-        title: context.tr('Send the receipt by mail', 'Beleg per Mail senden'),
+        title: context.tr('Send the receipt by email', 'Beleg per Mail senden'),
         padding: const EdgeInsets.symmetric(vertical: 10),
         onTap: () => showOutside(
           context,
           icon: Icons.mail_outline_rounded,
-          title: context.tr('Receipt by mail', 'Beleg per Mail'),
+          title: context.tr('Receipt by email', 'Beleg per Mail'),
           text: context.tr(
-            'This is a demo, so no mail is sent. In the finished app the receipt goes to your address as a PDF.',
+            'This is a demo, so no email is sent. In the finished app the receipt goes to your address as a PDF.',
             'Das ist eine Demo, darum geht keine Mail raus. In der fertigen App kommt der Beleg als PDF an deine Adresse.',
           ),
         ),
       ),
       GRow(
         icon: Icons.help_outline_rounded,
-        title: context.tr('Something was wrong', 'Etwas hat nicht gestimmt'),
+        title: context.tr('Problem with this order', 'Problem mit der Bestellung'),
         padding: const EdgeInsets.symmetric(vertical: 10),
         onTap: () => askRestaurant(context, restaurant),
       ),

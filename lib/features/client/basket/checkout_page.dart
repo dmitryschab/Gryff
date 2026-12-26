@@ -160,8 +160,8 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   )
                 : gone.isNotEmpty
                 ? context.tr(
-                    '${gone.first.dish.name.of(context)} has just sold out. Go back and take it out.',
-                    '${gone.first.dish.name.of(context)} ist gerade ausverkauft. Geh zurück und nimm es raus.',
+                    'Just sold out: ${gone.first.dish.name.of(context)}. Go back and take it out.',
+                    'Gerade ausverkauft: ${gone.first.dish.name.of(context)}. Geh zurück und nimm es raus.',
                   )
                 : null,
             child: GButton(
@@ -291,8 +291,8 @@ class _LegalLine extends StatelessWidget {
       children: [
         Text(
           context.tr(
-            'With your order you accept the terms.',
-            'Mit der Bestellung nimmst du die AGB an.',
+            'By ordering you accept the terms.',
+            'Mit der Bestellung akzeptierst du die AGB.',
           ),
           style: GText.small.secondary(context),
         ),

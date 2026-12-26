@@ -70,7 +70,7 @@ abstract final class Seed {
     Partner(
       id: 'citycars',
       name: 'City Cars',
-      about: Txt('Cars, for long ways and big orders', 'Autos, für weite Wege und grosse Bestellungen'),
+      about: Txt('Cars, for long distances and big orders', 'Autos, für weite Wege und grosse Bestellungen'),
       color: Color(0xFFF7C548),
       phone: '+41 61 000 00 20',
     ),

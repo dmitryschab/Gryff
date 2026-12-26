@@ -23,6 +23,11 @@ class DemoDirector {
 
   void step() {
     store.tick();
+    if (store.role == null) {
+      // After a reset the order numbers begin again, and so does the waiting.
+      _seen.clear();
+      _lastSpawn = null;
+    }
     if (!store.autopilot || store.role == null) return;
     for (final order in store.orders.where((o) => o.active).toList()) {
       _play(order);
@@ -57,14 +62,13 @@ class DemoDirector {
       if (o.pickup && o.kitchen == KitchenState.ready && _waited('${o.id}/collect', 14)) store.handOver(o);
     }
     if (o.courierState == CourierState.offered && o.courierId == null) {
-      final tries = o.declinedBy.length;
-      if (!_iAmTheDispatcher(o) && _waited('${o.id}/company/$tries', 3)) _decideForCompany(o);
+      if (!_iAmTheDispatcher(o) && _waited('${o.id}/company/${o.offeredAt}', 3)) _decideForCompany(o);
       return;
     }
     if (o.courierId == null || _iAmTheCourier(o)) return;
     switch (o.courierState) {
       case CourierState.offered:
-        if (_waited('${o.id}/answer/${o.courierId}', 3)) store.acceptOffer(o);
+        if (_waited('${o.id}/answer/${o.offeredAt}', 3)) store.acceptOffer(o);
       case CourierState.atRestaurant:
         if (o.kitchen == KitchenState.ready && _waited('${o.id}/pickup', 3)) store.confirmPickup(o);
       case CourierState.atCustomer:
@@ -97,7 +101,7 @@ class DemoDirector {
   /// New orders for the restaurant on screen, one at a time.
   void _keepOrdersComing() {
     final id = store.operatorRestaurantId;
-    if (!store.isOpen(id)) return;
+    if (!_canOrderAt(store.restaurant(id))) return;
     final last = _lastSpawn ??= store.now();
     final waiting = store.ordersOf(id).where((o) => o.active && o.kitchen == KitchenState.waiting).length;
     if (waiting > 0 || store.now().difference(last).inSeconds < 50) return;
@@ -124,29 +128,38 @@ class DemoDirector {
       job = open.first;
     } else {
       final own = me.restaurantId;
-      job = store.spawnOrder(own ?? _nearby(me), vehicle: me.vehicle);
+      final from = own == null ? _nearby(me) : store.restaurant(own);
+      if (from == null || !_canOrderAt(from, me.vehicle)) return;
+      job = store.spawnOrder(from.id, vehicle: me.vehicle);
       store.accept(job, 6);
     }
     final asked = store.dispatchOptions(job).where((d) => d.id == (me.partnerId ?? me.id) && d.hurdle == null);
     if (asked.isNotEmpty) _send(job, asked.first);
   }
 
+  /// Open, something left to eat, and the vehicle may go there.
+  bool _canOrderAt(Restaurant r, [Vehicle? vehicle]) =>
+      store.isOpen(r.id) &&
+      r.dishes.any((d) => !store.soldOut.contains(d.id)) &&
+      !((vehicle?.isMotor ?? false) && r.carFreeZone);
+
   /// One of the four nearest restaurants that the vehicle may reach.
-  String _nearby(Courier c) {
-    final near = store.restaurants.where((r) => store.isOpen(r.id) && !(c.vehicle.isMotor && r.carFreeZone)).toList()
+  Restaurant? _nearby(Courier c) {
+    final near = store.restaurants.where((r) => _canOrderAt(r, c.vehicle)).toList()
       ..sort(
         (a, b) =>
             store.metersBetween(c.position, a.position).compareTo(store.metersBetween(c.position, b.position)),
       );
-    return near[store.orders.length % near.length.clamp(1, 4)].id;
+    return near.isEmpty ? null : near[store.orders.length % near.length.clamp(1, 4)];
   }
 
   /// A dispatcher always has a question on the table.
   void _keepRequestsComing(String partnerId) {
     if (store.requestsFor(partnerId).isNotEmpty || !_waited('desk/$partnerId/${store.orders.length}', 6)) return;
     final driver = store.driversOf(partnerId).where((d) => d.free).firstOrNull;
-    if (driver == null) return;
-    final job = store.spawnOrder(_nearby(driver), vehicle: driver.vehicle);
+    final from = driver == null ? null : _nearby(driver);
+    if (driver == null || from == null) return;
+    final job = store.spawnOrder(from.id, vehicle: driver.vehicle);
     store.accept(job, 8);
     final asked = store.dispatchOptions(job).where((d) => d.id == partnerId && d.hurdle == null);
     if (asked.isNotEmpty) _send(job, asked.first);

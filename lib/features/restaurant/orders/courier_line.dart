@@ -89,7 +89,7 @@ class CourierLine extends StatelessWidget {
         final seconds = order.offerUntil!.difference(now).inSeconds.clamp(0, 99);
         return context.tr('$seconds s left to answer', 'Noch $seconds s Zeit zum Antworten');
       case CourierState.toRestaurant:
-        return context.tr('$left to you', 'In $left bei dir');
+        return context.tr('With you in $left', 'In $left bei dir');
       case CourierState.atRestaurant:
         return order.kitchen == KitchenState.ready
             ? context.tr('Is here and takes the bag', 'Ist da und nimmt die Tasche')

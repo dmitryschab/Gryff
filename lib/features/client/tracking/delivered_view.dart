@@ -77,7 +77,7 @@ class _DeliveredViewState extends State<DeliveredView> {
                     children: [
                       FitWords(
                         child: Text(
-                          context.tr('Enjoy your meal!', 'En Guete!'),
+                          context.tr('Enjoy your meal!', 'E Guete!'),
                           style: GText.display,
                         ),
                       ),

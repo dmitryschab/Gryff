@@ -19,7 +19,7 @@ Dish _dish(String id, String restaurant, double price, {int alcohol = 0}) => Dis
   alcohol: alcohol,
 );
 
-Restaurant _restaurant(String id, double lat, double lng) => Restaurant(
+Restaurant _restaurant(String id, double lat, double lng, {bool carFree = false}) => Restaurant(
   id: id,
   name: id,
   real: false,
@@ -29,7 +29,7 @@ Restaurant _restaurant(String id, double lat, double lng) => Restaurant(
   address: 'Teststrasse 2',
   district: 'Test',
   position: LatLng(lat, lng),
-  carFreeZone: false,
+  carFreeZone: carFree,
   color: const Color(0xFFFF9C8A),
   rating: 4.8,
   ratingCount: 10,
@@ -311,8 +311,174 @@ void main() {
     expect(eta - store.etaOf(o), lessThan(const Duration(seconds: 70)));
   });
 
+  test('after a reset the demo takes its time again', () {
+    store.enter(AppRole.customer);
+    order();
+    run(() => store.myOrders.every((o) => o.kitchen != KitchenState.waiting));
+    store.reset();
+    director.step();
+    store.enter(AppRole.customer);
+    final o = order();
+    expect(o.number, '412');
+    expect(run(() => o.kitchen != KitchenState.waiting), greaterThanOrEqualTo(11), reason: 'time to cancel');
+  });
+
+  test('taken back and asked again: the answer takes as long as the first time', () {
+    store.enter(AppRole.restaurant);
+    final o = store.spawnOrder('kiatoria'), luca = store.courier('o-luca')!;
+    store.accept(o, 40);
+    store.offer(o, luca);
+    run(() => store.now().second == 2);
+    store.releaseCourier(o);
+    run(() => store.now().second == 10);
+    store.offer(o, luca);
+    expect(run(() => o.courierState != CourierState.offered), greaterThanOrEqualTo(2));
+  });
+
+  test('a closed or sold out restaurant gets no made-up orders', () {
+    store.enter(AppRole.courier);
+    store.beCourier('o-luca');
+    store.setOpen('kiatoria', false);
+    void wait() {
+      for (var i = 0; i < 60; i++) {
+        time = time.add(const Duration(milliseconds: 500));
+        director.step();
+      }
+    }
+
+    wait();
+    expect(store.orders, isEmpty, reason: 'the own restaurant is closed');
+    store.setOpen('other', false);
+    store.beCourier('p-timo');
+    wait();
+    expect(store.orders, isEmpty, reason: 'everything is closed');
+    store.beDispatcher('rhyvelo');
+    wait();
+    expect(store.orders, isEmpty, reason: 'also at the desk');
+    for (final r in store.restaurants) {
+      store.setOpen(r.id, true);
+      for (final d in r.dishes) {
+        store.setSoldOut(d.id, true);
+      }
+    }
+    wait();
+    store.beCourier('o-luca');
+    wait();
+    expect(store.orders, isEmpty, reason: 'nothing left to eat');
+    store.setSoldOut('kiatoria-roll', false);
+    run(() => store.jobOf(store.me) != null, seconds: 20);
+  });
+
+  test('a rider who may not reach the customers does not cause a flood of orders', () {
+    store = GryffStore(
+      restaurants: [_restaurant('kiatoria', 47.5560, 7.5890, carFree: true)],
+      geo: geo,
+      clock: () => time,
+    );
+    director = DemoDirector(store);
+    store.enter(AppRole.courier);
+    store.beCourier('o-mina'); // on a scooter
+    for (var i = 0; i < 600; i++) {
+      time = time.add(const Duration(milliseconds: 500));
+      director.step();
+    }
+    expect(store.orders.length, lessThan(3));
+  });
+
+  test('five minutes more, also when the kitchen is late already', () {
+    store.enter(AppRole.restaurant);
+    final o = store.spawnOrder('kiatoria');
+    store.accept(o, 10);
+    store.addKitchenTime(o, 5);
+    expect(o.cookLeftAt(time).inMinutes, 15);
+    time = time.add(const Duration(minutes: 3));
+    expect(o.cookLeftAt(time), Duration.zero);
+    store.addKitchenTime(o, 5);
+    expect(o.cookLeftAt(time).inSeconds, closeTo(300, 1));
+    time = time.add(const Duration(seconds: 10));
+    expect(o.cookLeftAt(time).inSeconds, closeTo(180, 1));
+  });
+
+  test('a company says why it cannot come, whoever of its drivers is nearest', () {
+    store.enter(AppRole.restaurant);
+    store.autopilot = false;
+    final o = store.spawnOrder('kiatoria');
+    store.accept(o, 10);
+    Hurdle? cars() => store.dispatchOptions(o).firstWhere((d) => d.id == 'citycars').hurdle;
+    store.courier('p-nadia')!.position = store.restaurant('kiatoria').position; // off duty
+    geo.zone = true;
+    expect(cars(), Hurdle.carFreeZone);
+    geo.zone = false;
+    expect(cars(), isNull);
+    for (final c in store.driversOf('citycars').where((c) => c.online)) {
+      final other = store.spawnOrder('kiatoria');
+      store.accept(other, 10);
+      store.request(other, store.partner('citycars')!);
+      store.dispatch(other, c);
+    }
+    expect(cars(), Hurdle.busy);
+    for (final c in store.driversOf('citycars')) {
+      store.setOnline(c, false);
+    }
+    expect(cars(), Hurdle.offDuty);
+  });
+
+  test('when everybody has said no, they can be asked again after a while', () {
+    store.enter(AppRole.restaurant);
+    store.autopilot = false;
+    final o = store.spawnOrder('other');
+    store.accept(o, 10);
+    store.offer(o, store.courier('o-other')!);
+    store.declineOffer(o);
+    for (final p in store.partners) {
+      store.request(o, p);
+      store.declineRequest(o);
+    }
+    director.step();
+    expect(store.dispatchOptions(o).every((d) => d.hurdle == Hurdle.declined), isTrue);
+    run(() => store.dispatchOptions(o).every((d) => d.hurdle == null), seconds: 60);
+  });
+
+  test('people come and go: nobody shares an id, and I am always somebody', () {
+    store.enter(AppRole.courier);
+    final a = store.addToTeam('kiatoria', name: 'A', vehicle: Vehicle.bike);
+    final b = store.addToTeam('kiatoria', name: 'B', vehicle: Vehicle.bike);
+    store.beCourier(a.id);
+    store.removeFromTeam(a);
+    expect(store.me.id, store.meId);
+    final c = store.addToTeam('kiatoria', name: 'C', vehicle: Vehicle.bike);
+    expect({a.id, b.id, c.id}, hasLength(3));
+  });
+
+  test('alcohol that went back is neither taxed nor sold', () {
+    final dishes = store.restaurant('kiatoria').dishes.toList();
+    store.addToBasket(Line(dish: dishes[0], unitPrice: 75));
+    store.addToBasket(Line(dish: dishes[1], unitPrice: 25));
+    final o = store.placeOrder(tip: 2);
+    o.alcoholKept = true;
+    final gross = o.vatIncluded.entries.fold<double>(0, (sum, e) => sum + e.value * (1 + e.key) / e.key);
+    expect(gross, closeTo(o.total - o.tip - 25, 0.001));
+    o.deliveredAt = time;
+    expect(store.week('kiatoria').last.sales, 75);
+  });
+
+  test('motors in the inner city: from five sharp until eleven sharp', () {
+    bool open(int day, int hour, [int minute = 0, int second = 0]) =>
+        GryffStore.motorsAllowedInCentre(DateTime(2026, 12, day, hour, minute, second));
+    expect(open(28, 4, 59, 59), isFalse); // a Monday
+    expect(open(28, 5), isTrue);
+    expect(open(28, 10, 59, 59), isTrue);
+    expect(open(28, 11), isFalse);
+    expect(open(26, 5), isTrue, reason: 'Saturday');
+    expect(open(27, 5), isFalse, reason: 'Sunday');
+    expect(open(28, 0), isFalse);
+  });
+
   test('money looks Swiss', () {
     expect(chf(24.5), 'CHF 24.50');
+    expect(chf(3 * 16.35), 'CHF 49.05');
+    expect(chf(-0.001), 'CHF 0.00');
+    expect(chf(19.999), 'CHF 20.00');
     expect(chf(1234567.05), 'CHF 1’234’567.05');
     expect(chf(-3.9), 'CHF -3.90'.replaceFirst('CHF -', '-CHF '));
   });

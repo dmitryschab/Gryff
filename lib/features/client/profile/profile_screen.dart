@@ -111,7 +111,7 @@ class ProfileScreen extends StatelessWidget {
             Icons.call_outlined,
             '+41 79 000 00 00',
             context.tr(
-              'Only for questions about a running order',
+              'Only for questions about a current order',
               'Nur für Fragen zu einer laufenden Bestellung',
             ),
           ),

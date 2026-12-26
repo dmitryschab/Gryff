@@ -82,7 +82,7 @@ Future<void> showPartner(BuildContext context, Partner partner) => showGSheet<vo
     );
   },
   footer: (context) => GButton(
-    context.tr('Call the dispatch desk', 'Zentrale anrufen'),
+    context.tr('Call the dispatch desk', 'Disposition anrufen'),
     kind: GButtonKind.soft,
     icon: Icons.call_rounded,
     onPressed: () => showCall(context, name: partner.name, phone: partner.phone),
@@ -112,7 +112,7 @@ class _Prices extends StatelessWidget {
                   child: Text(
                     i < Pricing.partnerZones.length - 1
                         ? context.tr('Up to ${zone.km} km', 'Bis ${zone.km} km')
-                        : context.tr('Longer ways', 'Längere Wege'),
+                        : context.tr('Longer trips', 'Längere Wege'),
                     style: GText.body.onPlate,
                   ),
                 ),
