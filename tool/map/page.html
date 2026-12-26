@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0}#m{position:absolute;left:0;top:0}</style>
+<div id="m"></div>
+<script type="module">
+import * as maplibregl from '/npm/maplibre-gl/dist/maplibre-gl.mjs';
+import { gryffStyle } from '/style.mjs';
+maplibregl.setWorkerUrl?.(location.origin + '/npm/maplibre-gl/dist/maplibre-gl-worker.mjs');
+
+const T = 256;
+const latOf = (y, n) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI;
+
+/** Draws one whole zoom level as one picture (so no label is cut) and posts it tile by tile. */
+window.renderLevel = async ({ theme, z, x0, y0, x1, y1, ratio }) => {
+  const n = 2 ** z, w = (x1 - x0 + 1) * T, h = (y1 - y0 + 1) * T;
+  const el = document.getElementById('m');
+  el.style.width = w + 'px'; el.style.height = h + 'px'; el.innerHTML = '';
+  const map = new maplibregl.Map({
+    container: el, style: gryffStyle(theme, location.origin), interactive: false, attributionControl: false,
+    center: [(x0 + x1 + 1) / 2 / n * 360 - 180, latOf((y0 + y1 + 1) / 2, n)], zoom: z - 1,
+    pixelRatio: ratio, maxCanvasSize: [32768, 32768], fadeDuration: 0,
+    canvasContextAttributes: { preserveDrawingBuffer: true, antialias: false }, trackResize: false,
+  });
+  const errors = [];
+  map.on('error', (e) => errors.push(String(e.error?.message ?? e)));
+  await new Promise((ok) => map.once('idle', ok));
+  const gl = map.painter.context.gl, px = T * ratio;
+  const size = [gl.drawingBufferWidth, gl.drawingBufferHeight];
+  if (size[0] !== w * ratio || size[1] !== h * ratio) { map.remove(); return { size, errors, want: [w * ratio, h * ratio] }; }
+  const buf = new Uint8Array(px * px * 4);
+  const cv = new OffscreenCanvas(px, px), ctx = cv.getContext('2d');
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.readPixels((x - x0) * px, size[1] - (y - y0 + 1) * px, px, px, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+    const img = ctx.createImageData(px, px);
+    for (let r = 0; r < px; r++) img.data.set(buf.subarray((px - 1 - r) * px * 4, (px - r) * px * 4), r * px * 4);
+    ctx.putImageData(img, 0, 0);
+    await fetch(`/save/${theme}/${z}_${x}_${y}.png`, { method: 'POST', body: await cv.convertToBlob({ type: 'image/png' }) });
+  }
+  map.remove();
+  return { size, errors };
+};
+window.ready = true;
+</script>
