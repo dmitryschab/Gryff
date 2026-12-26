@@ -195,6 +195,23 @@ void main() {
     expect(o.minAge, 16);
   });
 
+  test('changing the pace does not make rides or pots jump', () {
+    store.enter(AppRole.customer);
+    final o = order();
+    store.accept(o, 20);
+    store.offer(o, store.courier('p-elena')!);
+    store.acceptOffer(o);
+    time = time.add(const Duration(seconds: 7));
+    final ride = store.rideOf(o)!.progressAt(time), pot = o.cookedAt(time), eta = store.etaOf(o);
+    store.setDemoSpeed(1);
+    expect(store.rideOf(o)!.progressAt(time), closeTo(ride, 0.001));
+    expect(o.cookedAt(time), closeTo(pot, 0.001));
+    expect(store.etaOf(o).inSeconds, closeTo(eta.inSeconds, 2));
+    time = time.add(const Duration(minutes: 1));
+    expect(eta - store.etaOf(o), greaterThan(const Duration(seconds: 50)));
+    expect(eta - store.etaOf(o), lessThan(const Duration(seconds: 70)));
+  });
+
   test('money looks Swiss', () {
     expect(chf(24.5), 'CHF 24.50');
     expect(chf(1234567.05), 'CHF 1’234’567.05');

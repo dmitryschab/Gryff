@@ -157,6 +157,29 @@ class GryffStore extends ChangeNotifier {
   Duration real(Duration nominal) =>
       Duration(microseconds: (nominal.inMicroseconds / demoSpeed).round());
 
+  /// Changes the pace. Rides and pots that are already going keep their place.
+  void setDemoSpeed(double value) {
+    final t = now();
+    final factor = demoSpeed / value;
+    for (final c in couriers) {
+      final ride = c.ride;
+      if (ride == null) continue;
+      c.ride = Ride(
+        route: ride.route,
+        startedAt: t.subtract(t.difference(ride.startedAt) * factor),
+        duration: ride.duration * factor,
+        nominal: ride.nominal,
+      );
+    }
+    for (final o in orders.where((o) => o.kitchen == KitchenState.cooking)) {
+      final total = o.readyDue!.difference(o.acceptedAt!) * factor;
+      o.acceptedAt = t.subtract(t.difference(o.acceptedAt!) * factor);
+      o.readyDue = o.acceptedAt!.add(total);
+    }
+    demoSpeed = value;
+    notifyListeners();
+  }
+
   // -------------------------------------------------------------- catalog
 
   Restaurant restaurant(String id) => restaurants.firstWhere((r) => r.id == id);

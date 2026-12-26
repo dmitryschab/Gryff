@@ -11,7 +11,7 @@ Pure Dart packages only (`flutter_map`, `latlong2`), so the iOS build needs no p
 lib/
   main.dart                 start, loads catalog and map data, shows AppShell
   core/
-    models.dart             Restaurant, MenuItem, Basket, Order, Courier ...
+    models.dart             Restaurant, Dish, Basket, Order, Courier ...
     catalog.dart            parses assets/data/catalog.json
     store.dart              GryffStore (ChangeNotifier) and GryffScope (InheritedNotifier)
     demo_director.dart      plays the roles the user is not in, moves time faster
@@ -58,7 +58,7 @@ The person holding the phone plays one role at a time. `DemoDirector` plays the 
   "cuisine": {"en": "Sushi and sushi burgers", "de": "Sushi und Sushi-Burger"},
   "categories": ["sushi", "burger"],
   "blurb": {"en": "One sentence.", "de": "Ein Satz."},
-  "address": "Erlenstrasse 59, 4058 Basel", "district": "Erlenmatt",
+  "address": "Flughafenstrasse 31, 4056 Basel", "district": "Erlenmatt",
   "lat": 47.0, "lng": 7.0, "carFreeZone": false,
   "color": "#FF9C8A",
   "rating": 4.8, "ratingCount": 172, "priceLevel": 2, "prepMinutes": 20,
@@ -147,3 +147,19 @@ class MapPin { const MapPin({required this.point, required this.child, this.size
 - Money and minutes: `chf(24.5)`, `minutesLabel(context, d)`, `metersLabel(m)` from `core/format.dart`.
 - Tests: `flutter test`. Screens are checked by eye with `test/shots/` (see its README), which writes PNG files to `build/shots/`.
 - Run `flutter analyze` before you finish. Zero warnings.
+
+## Shell
+
+`lib/main.dart` loads the catalog and the map data while the splash screen is up, starts the `DemoDirector`
+and shows `AppShell`. The shell gives every role its own theme and its own `Navigator`, keeps opened roles
+alive, and lies a slim strip on top to change sides.
+
+- Entry widgets: `ClientApp`, `RestaurantApp`, `CourierApp` in `lib/features/<role>/<role>_app.dart`.
+- `openDemoSettings(context)` in `lib/features/shell/demo_settings.dart` opens the demo settings from anywhere.
+  Every role's profile has a row for it, so that a hidden strip can come back.
+
+## Time in the demo
+
+Minutes on screen are nominal, time itself runs `demoSpeed` times faster. So show **minutes left**
+(`store.etaOf`, `order.cookLeftAt`), never a clock time in the future: the phone's clock does not run faster.
+Times in the past (`order.events`) are fine. Offers to couriers count in real seconds.
