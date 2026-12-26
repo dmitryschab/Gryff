@@ -1,0 +1,30 @@
+# Does the app still build for iPhones? Runs the same steps as docs/IOS.md, without signing.
+name: iOS build
+on:
+  push:
+    branches: [feat/gryff-mvp]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Flutter 3.50.4
+        run: |
+          curl -fsSLO https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_3.50.4-stable.zip
+          unzip -q flutter_macos_arm64_3.50.4-stable.zip -d "$HOME"
+          rm flutter_macos_arm64_3.50.4-stable.zip
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get
+      - run: flutter analyze lib
+      - run: flutter test test/core
+      - run: flutter build ios --release --no-codesign
