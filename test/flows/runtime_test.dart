@@ -200,6 +200,26 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('an offer leaves the open profile readable', (tester) async {
+    await start(tester, AppRole.courier);
+    store.beCourier('o-luca');
+    await settle(tester);
+    await tester.tap(find.bySemanticsLabel(RegExp('^Profile of')));
+    await settle(tester);
+
+    final order = place();
+    store
+      ..accept(order, 20)
+      ..offer(order, store.me);
+    await settle(tester);
+    expect(find.text('Your profile').hitTestable(), findsOneWidget);
+    expect(tester.getSize(find.widgetWithText(GButton, 'Look at the offer')).height, 64);
+
+    await tap(tester, 'Look at the offer');
+    expect(find.text('Accept').hitTestable(), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('"Reduce Motion" of an iPhone counts', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(
       reduceMotion: true,

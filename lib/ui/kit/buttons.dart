@@ -131,7 +131,6 @@ class GButton extends StatelessWidget {
         duration: const Duration(milliseconds: 120),
         constraints: BoxConstraints(minHeight: height),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        alignment: expand ? Alignment.center : null,
         decoration: BoxDecoration(
           color: pressedShade(fill, pressed),
           borderRadius: GRadius.controlAll,

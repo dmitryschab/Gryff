@@ -72,6 +72,11 @@ void main() {
     expect(taps, 1);
   });
 
+  testWidgets('a button does not grow, however much room there is', (tester) async {
+    await _show(tester, const GButton('Go', onPressed: _nothing));
+    expect(tester.getSize(find.byType(GButton)).height, 56);
+  });
+
   testWidgets('a swipe confirms once, half a swipe does not', (tester) async {
     var done = 0;
     await _show(
