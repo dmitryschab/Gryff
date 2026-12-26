@@ -226,6 +226,16 @@ class Place {
   );
 }
 
+/// Floor and bell. The saved places of the demo are written in English.
+String hintOf(BuildContext context, Place place) => switch (place.hint) {
+  '3rd floor, bell "Meier"' => context.tr(
+    place.hint,
+    '3. Stock, Klingel «Meier»',
+  ),
+  'Reception' => context.tr(place.hint, 'Empfang'),
+  _ => place.hint,
+};
+
 // ---------------------------------------------------------------- couriers
 
 /// A finished delivery in a courier's day. No customer data in here.

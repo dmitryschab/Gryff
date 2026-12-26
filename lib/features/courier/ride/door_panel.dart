@@ -80,7 +80,7 @@ class _DoorPanelState extends State<DoorPanel> {
           Text(doorOf(order.place), style: GText.heading),
           if (order.place.hint.isNotEmpty)
             Text(
-              order.place.hint,
+              hintOf(context, order.place),
               style: GText.subheading.copyWith(color: p.secondary, fontWeight: FontWeight.w500),
             ),
           if (order.courierNote.isNotEmpty) ...[

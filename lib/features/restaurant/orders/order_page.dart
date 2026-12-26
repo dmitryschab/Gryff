@@ -36,7 +36,7 @@ class OrderPage extends StatelessWidget {
       OrderDishes(order),
       OrderCustomer(order),
       OrderTimeline(order),
-      OrderPapers(order),
+      if (order.end == OrderEnd.open) OrderPapers(order),
     ];
     final footer = OrderActions.any(order)
         ? Container(

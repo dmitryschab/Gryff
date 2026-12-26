@@ -2,12 +2,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gryff/core/catalog.dart';
 import 'package:gryff/core/demo_director.dart';
+import 'package:gryff/core/format.dart';
 import 'package:gryff/core/geo/basel_geo.dart';
 import 'package:gryff/core/models.dart';
 import 'package:gryff/core/store.dart';
 import 'package:gryff/features/courier/courier_app.dart';
 import 'package:gryff/features/courier/parts/words.dart';
 import 'package:gryff/features/shell/app_shell.dart';
+import 'package:gryff/main.dart';
 import 'package:gryff/ui/kit.dart';
 
 import '../shots/harness.dart';
@@ -175,6 +177,36 @@ void main() {
     expect(find.textContaining('no longer needed'), findsNothing);
   });
 
+  testWidgets('floor and bell are in German on the ride, in the help and at the door', (tester) async {
+    store.lang = Lang.de;
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(412, 915);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(GryffApp(store: store));
+    await settle(tester);
+    final order = offered();
+    store
+      ..acceptOffer(order)
+      ..arriveAtRestaurant(order)
+      ..markReady(order)
+      ..confirmPickup(order);
+    await settle(tester);
+    final german = find.textContaining('3. Stock, Klingel «Meier»');
+    final english = find.textContaining('3rd floor');
+    expect(english, findsNothing, reason: 'on the ride');
+    expect(german, findsOneWidget);
+    await tap(tester, 'Problem?');
+    await tap(tester, 'Ich finde die Adresse nicht');
+    expect(english, findsNothing, reason: 'in the help');
+    expect(german, findsNWidgets(2));
+    await tap(tester, 'Weitermachen');
+    store.arriveAtCustomer(order);
+    await settle(tester);
+    expect(english, findsNothing, reason: 'at the door');
+    expect(german, findsOneWidget);
+  });
+
   testWidgets('without an ID the alcohol goes back', (tester) async {
     await open(tester);
     final order = offered(beer: true);
@@ -235,6 +267,31 @@ void main() {
     await tester.drag(find.byType(ListView), const Offset(0, 900));
     await settle(tester);
     expect(find.textContaining('Nothing open'), findsOneWidget);
+  });
+
+  testWidgets('when nobody can go, the reasons stay readable', (tester) async {
+    store.beDispatcher('citycars');
+    await open(tester);
+    final drivers = store.driversOf('citycars');
+    for (final driver in drivers) {
+      store.setOnline(driver, false);
+    }
+    final order = cooking();
+    store.request(order, store.partner('citycars')!);
+    await settle(tester);
+    await tap(tester, 'Accept, choose a driver');
+    final reasons = find.descendant(of: find.byType(BottomSheet), matching: find.text('Off duty'));
+    expect(reasons, findsNWidgets(drivers.length));
+
+    final dimmed = find.ancestor(of: reasons.first, matching: find.byType(Opacity)).evaluate();
+    final opacity = dimmed.fold(1.0, (all, e) => all * (e.widget as Opacity).opacity);
+    final ground = GPalette.dark.surface;
+    final ink = Color.lerp(ground, tester.widget<Text>(reasons.first).style!.color, opacity)!;
+    final contrast = (ink.computeLuminance() + 0.05) / (ground.computeLuminance() + 0.05);
+    expect(contrast, greaterThanOrEqualTo(4.5), reason: 'small text that says why');
+
+    await tap(tester, 'Close');
+    expect(find.byType(BottomSheet), findsNothing);
   });
 
   testWidgets('the demo brings work by itself, for couriers and for the desk', (tester) async {

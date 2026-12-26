@@ -148,7 +148,7 @@ class _Slip extends StatelessWidget {
           else ...[
             Text(place.line, style: GText.body),
             if (townOf(place) case final town?) Text(town, style: GText.body),
-            if (place.hint.isNotEmpty) Text(place.hint, style: GText.body),
+            if (place.hint.isNotEmpty) Text(hintOf(context, place), style: GText.body),
           ],
           const _Dashes(),
           OrderItems(order),

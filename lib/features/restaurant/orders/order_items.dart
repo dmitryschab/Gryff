@@ -68,7 +68,8 @@ class OrderItems extends StatelessWidget {
             padding: const EdgeInsets.only(top: 4),
             child: Text(
               context.tr('and $hidden more', 'und noch $hidden'),
-              style: small.secondary(context),
+              // Large items lie on the colour of the restaurant, where grey is hard to read.
+              style: large ? small : small.secondary(context),
             ),
           ),
       ],

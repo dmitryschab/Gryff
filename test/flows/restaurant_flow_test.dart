@@ -16,6 +16,7 @@ import 'package:gryff/features/restaurant/menu/facts_sheet.dart';
 import 'package:gryff/features/restaurant/menu/menu_preview.dart';
 import 'package:gryff/features/restaurant/orders/decline_sheet.dart';
 import 'package:gryff/features/restaurant/orders/new_order_alert.dart';
+import 'package:gryff/features/restaurant/orders/order_items.dart';
 import 'package:gryff/features/restaurant/orders/order_page.dart';
 import 'package:gryff/features/restaurant/orders/order_papers.dart';
 import 'package:gryff/features/restaurant/restaurant_app.dart';
@@ -289,6 +290,104 @@ void main() {
     await pumpFor(tester, const Duration(milliseconds: 500));
     await tap(tester, find.text('Show order'));
     expect(find.textContaining('Accept, ready in'), findsWidgets);
+  });
+
+  /// Two beers and [more] other dishes, ordered by the customer.
+  Order beerAnd(int more) {
+    final dishes = store.restaurant('kiatoria').dishes.toList();
+    final beer = dishes.firstWhere((d) => d.alcohol == 16);
+    store.addToBasket(Line(dish: beer, unitPrice: beer.price, quantity: 2));
+    for (final d in dishes.where((d) => d.alcohol == 0).take(more)) {
+      store.addToBasket(Line(dish: d, unitPrice: d.price));
+    }
+    return store.placeOrder();
+  }
+
+  testWidgets('the plate of the new order alert never lies behind the dishes', (tester) async {
+    final order = beerAnd(6);
+    for (final (size, scale) in [(const Size(412, 915), 1.0), (const Size(360, 640), 1.3)]) {
+      await shoot(
+        tester,
+        'restaurant_flow',
+        const RestaurantApp(),
+        size: size,
+        textScale: scale,
+        lang: Lang.de,
+        wrap: (child) => GryffScope(store: store, child: child),
+      );
+      final context = tester.element(find.byType(RestaurantHeader));
+      showNewOrderAlert(context, order, onShow: () {});
+      await pumpFor(tester, const Duration(milliseconds: 500));
+      final dishes = tester.getRect(find.byType(OrderItems));
+      // Without any room left there is no plate.
+      final plates = find.byType(PlateImage);
+      if (scale == 1) expect(tester.getRect(plates).height, greaterThan(250));
+      for (var i = 0; i < plates.evaluate().length; i++) {
+        final plate = tester.getRect(plates.at(i));
+        expect(plate.overlaps(dishes), isFalse, reason: '$size: plate $plate, dishes $dishes');
+      }
+      // As dark as the dishes, because grey is hard to read on the colour.
+      expect(tester.widget<Text>(find.text('und noch 3')).style?.color, isNot(GColors.slate));
+      Navigator.of(context).pop();
+      await pumpFor(tester, const Duration(milliseconds: 500));
+    }
+  });
+
+  testWidgets('floor and bell are in German on the page of an order and on its slip', (tester) async {
+    final order = beerAnd(1);
+    await shoot(
+      tester,
+      'restaurant_flow',
+      const RestaurantApp(),
+      lang: Lang.de,
+      wrap: (child) => GryffScope(store: store, child: child),
+    );
+    openOrder(tester.element(find.byType(RestaurantHeader)), order);
+    await pumpFor(tester, const Duration(milliseconds: 500));
+    expect(find.text('3. Stock, Klingel «Meier»'), findsOneWidget);
+    await tester.drag(find.byType(OrderPage), const Offset(0, -900));
+    await pumpFor(tester, const Duration(milliseconds: 500));
+    await tap(tester, find.text('Zettel für die Tasche'));
+    expect(find.text('3. Stock, Klingel «Meier»').hitTestable(), findsOneWidget);
+    expect(find.textContaining('3rd floor'), findsNothing);
+  });
+
+  testWidgets('a declined order tells that the money goes back and has no receipt', (tester) async {
+    final order = beerAnd(1);
+    store.decline(order, const Txt('We close soon', 'Wir schliessen bald'));
+    await open(tester);
+    openOrder(tester.element(find.byType(RestaurantHeader)), order);
+    await pumpFor(tester, const Duration(milliseconds: 500));
+    Finder onPage(Finder what) => find.descendant(of: find.byType(OrderPage), matching: what);
+    expect(onPage(find.text('Goes back to the customer')), findsOneWidget);
+    expect(onPage(find.textContaining('Paid with')), findsNothing);
+    await tester.drag(find.byType(OrderPage), const Offset(0, -900));
+    await pumpFor(tester, const Duration(milliseconds: 500));
+    expect(onPage(find.text('You declined: We close soon')).hitTestable(), findsOneWidget);
+    expect(onPage(find.text('Receipt with VAT')), findsNothing);
+  });
+
+  testWidgets('the page of an order shows the total without the alcohol that came back', (tester) async {
+    final order = beerAnd(1);
+    store
+      ..accept(order, 10)
+      ..offer(order, store.courier('o-luca')!)
+      ..acceptOffer(order)
+      ..arriveAtRestaurant(order)
+      ..markReady(order)
+      ..confirmPickup(order)
+      ..arriveAtCustomer(order)
+      ..keepAlcohol(order)
+      ..confirmDelivered(order);
+    await open(tester);
+    openOrder(tester.element(find.byType(RestaurantHeader)), order);
+    await pumpFor(tester, const Duration(milliseconds: 500));
+    expect(order.refund, greaterThan(0));
+    Finder onPage(double amount) =>
+        find.descendant(of: find.byType(OrderPage), matching: find.text(chf(amount)));
+    expect(onPage(order.total - order.refund), findsOneWidget);
+    expect(onPage(order.total), findsNothing);
+    expect(onPage(-order.refund), findsOneWidget);
   });
 
   testWidgets('a pickup order with beer is handed over after the ID check', (tester) async {

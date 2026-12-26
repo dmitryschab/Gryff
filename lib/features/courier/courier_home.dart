@@ -224,7 +224,7 @@ class _CourierHomeState extends State<CourierHome> {
       CourierState.toCustomer => RidePanel(
         ride: me.ride,
         target: doorOf(order.place),
-        address: [townOf(order.place), if (order.place.hint.isNotEmpty) order.place.hint].join(', '),
+        address: [townOf(order.place), if (order.place.hint.isNotEmpty) hintOf(context, order.place)].join(', '),
         note: order.courierNote,
         onHere: () => store.arriveAtCustomer(order),
         onProblem: problem,

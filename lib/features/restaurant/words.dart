@@ -80,9 +80,17 @@ Duration lateBy(GryffStore store, Order order, DateTime now) {
   return now.difference(due) * store.demoSpeed;
 }
 
-String payText(BuildContext context, Order order) => order.pay == PayWith.cash
-    ? context.tr('Pays cash', 'Zahlt bar')
-    : context.tr('Paid with ${order.pay.label(context)}', 'Bezahlt mit ${order.pay.label(context)}');
+String payText(BuildContext context, Order order) {
+  final cash = order.pay == PayWith.cash;
+  if (order.end != OrderEnd.open) {
+    return cash
+        ? context.tr('Not paid', 'Nicht bezahlt')
+        : context.tr('Goes back to the customer', 'Geht zurück an den Gast');
+  }
+  return cash
+      ? context.tr('Pays cash', 'Zahlt bar')
+      : context.tr('Paid with ${order.pay.label(context)}', 'Bezahlt mit ${order.pay.label(context)}');
+}
 
 String ageText(BuildContext context, int age) => context.tr('$age+, check ID', 'Ab $age, Ausweis prüfen');
 

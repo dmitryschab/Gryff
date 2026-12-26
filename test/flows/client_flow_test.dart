@@ -10,6 +10,7 @@ import 'package:gryff/features/client/basket/checkout_page.dart';
 import 'package:gryff/features/client/client_app.dart';
 import 'package:gryff/features/client/common/labels.dart';
 import 'package:gryff/features/client/restaurant/menu_tabs.dart';
+import 'package:gryff/features/client/restaurant/restaurant_page.dart';
 import 'package:gryff/features/client/search/search_query.dart';
 import 'package:gryff/features/client/tracking/tracking_page.dart';
 import 'package:gryff/ui/kit.dart';
@@ -194,6 +195,23 @@ void main() {
     await tap(tester, button('Add for', 19.90));
     await tap(tester, find.text('Empty and continue'));
     await pass(tester, const Duration(seconds: 1));
+    expect(store.basketRestaurantId, 'kiatoria');
+    await close(tester);
+  });
+
+  testWidgets('order again keeps the basket when everything is sold out', (
+    tester,
+  ) async {
+    add('kiatoria_bali');
+    await start(tester);
+    final old = store.myOrders.first;
+    for (final line in old.lines) {
+      store.setSoldOut(line.dish.id, true);
+    }
+    await tap(tester, find.text('Orders'));
+    await tap(tester, find.text('Order again'));
+    expect(find.text('Start a new basket?'), findsNothing);
+    expect(find.byType(RestaurantPage), findsOneWidget);
     expect(store.basketRestaurantId, 'kiatoria');
     await close(tester);
   });

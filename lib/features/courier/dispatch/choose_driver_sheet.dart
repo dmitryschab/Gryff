@@ -20,7 +20,7 @@ Future<void> showChooseDriver(BuildContext context, Order order, Partner company
       builder: (context, id, _) {
         final store = GryffScope.of(context);
         final driver = store.courier(id);
-        if (_ranOut(context, order, company)) {
+        if (_ranOut(context, order, company) || _nobody(context, order, company)) {
           return GButton(
             context.tr('Close', 'Schliessen'),
             kind: GButtonKind.soft,
@@ -47,6 +47,11 @@ Future<void> showChooseDriver(BuildContext context, Order order, Partner company
 bool _ranOut(BuildContext context, Order order, Partner company) =>
     ModalRoute.of(context)!.isCurrent &&
     (order.partnerId != company.id || order.courierId != null || order.courierState != CourierState.offered);
+
+/// Nobody can go, so there is nothing to choose.
+bool _nobody(BuildContext context, Order order, Partner company) =>
+    ModalRoute.of(context)!.isCurrent &&
+    GryffScope.of(context).driversFor(order, company.id).every((option) => option.hurdle != null);
 
 class _Drivers extends StatelessWidget {
   const _Drivers({required this.order, required this.company, required this.picked});
@@ -126,7 +131,7 @@ class _Option extends StatelessWidget {
             : null,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         child: Opacity(
-          opacity: hurdle == null ? 1 : 0.6,
+          opacity: hurdle == null ? 1 : 0.75,
           child: Row(
             children: [
               PersonBadge(driver.name, color: driver.color, vehicle: driver.vehicle.name),

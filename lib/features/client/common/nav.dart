@@ -99,8 +99,9 @@ Future<void> orderAgain(BuildContext context, Order order) async {
     );
     return;
   }
-  if (!await mayFillBasket(context, r.id)) return;
   final there = order.lines.where((l) => !store.soldOut.contains(l.dish.id));
+  if (there.isEmpty) return openRestaurant(context, r);
+  if (!await mayFillBasket(context, r.id)) return;
   for (final line in there) {
     store.addToBasket(
       Line(
@@ -116,7 +117,6 @@ Future<void> orderAgain(BuildContext context, Order order) async {
     );
   }
   if (!context.mounted) return;
-  if (there.isEmpty) return openRestaurant(context, r);
   if (there.length < order.lines.length) {
     GToast.show(
       context,

@@ -2,6 +2,7 @@ import '../../../core/format.dart';
 import '../../../core/models.dart';
 import '../../../core/store.dart';
 import '../../../ui/kit.dart';
+import '../restaurant_app.dart';
 import '../words.dart';
 import 'order_items.dart';
 
@@ -32,15 +33,15 @@ class _NewOrderAlert extends StatelessWidget {
     final plates = order.lines.map((l) => l.dish.image).nonNulls.toList();
     final size = MediaQuery.sizeOf(context);
     final big = (size.shortestSide * 0.92).clamp(0.0, 620.0);
+    final wide = size.width >= tabletWidth;
+    final plate = PlateImage(plates.firstOrNull, size: big);
+    // From the side of the text to the edge of the screen.
+    final side = 24 + ((size.width - 680) / 2).clamp(0.0, double.infinity);
     return Scaffold(
       backgroundColor: color,
       body: Stack(
         children: [
-          Positioned(
-            right: -big * 0.3,
-            bottom: size.height * 0.16,
-            child: PlateImage(plates.firstOrNull, size: big),
-          ),
+          if (wide) Positioned(right: -big * 0.3, bottom: size.height * 0.16, child: plate),
           SafeArea(
             child: Center(
               child: ConstrainedBox(
@@ -63,11 +64,34 @@ class _NewOrderAlert extends StatelessWidget {
                       Text('${shortName(order.customer)}, ${chf(order.total)}', style: GText.heading.onPlate),
                       const SizedBox(height: 24),
                       Expanded(
-                        child: SingleChildScrollView(
-                          child: DefaultTextStyle.merge(
-                            style: const TextStyle(color: GColors.ink),
-                            child: OrderItems(order, large: true, limit: 4),
-                          ),
+                        child: CustomScrollView(
+                          slivers: [
+                            SliverToBoxAdapter(
+                              child: DefaultTextStyle.merge(
+                                style: const TextStyle(color: GColors.ink),
+                                child: OrderItems(order, large: true, limit: 4),
+                              ),
+                            ),
+                            // On a phone the plate gets the room that the dishes leave.
+                            if (!wide)
+                              SliverFillRemaining(
+                                hasScrollBody: false,
+                                child: SizedBox(
+                                  height: 0,
+                                  child: Transform.translate(
+                                    offset: Offset(side, 0),
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.bottomRight,
+                                      child: FractionalTranslation(
+                                        translation: const Offset(0.3, 0),
+                                        child: plate,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                       ),
                       GButton(context.tr('Show order', 'Bestellung zeigen'), onPressed: onShow),

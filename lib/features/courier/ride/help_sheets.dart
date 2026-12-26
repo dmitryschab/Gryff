@@ -91,7 +91,7 @@ Future<void> _showHelp(BuildContext context, Order order, _Problem choice, VoidC
   final employer = store.employerOf(store.me);
   final before = order.kitchen != KitchenState.handedOver;
   final place = order.place;
-  final door = [doorOf(place), townOf(place), if (place.hint.isNotEmpty) place.hint].join(', ');
+  final door = [doorOf(place), townOf(place), if (place.hint.isNotEmpty) hintOf(context, place)].join(', ');
   final text = switch (choice) {
     _Problem.kitchen => context.tr(
       'Waiting is working time. If it does not suit you, give the delivery back.',

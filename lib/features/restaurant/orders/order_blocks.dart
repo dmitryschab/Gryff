@@ -48,10 +48,22 @@ class OrderDishes extends StatelessWidget {
         OrderItems(order, prices: true),
         KitchenNote(order),
         const Divider(height: 28),
+        if (order.refund > 0) ...[
+          Row(
+            children: [
+              Expanded(
+                child: Text(context.tr('Refund for alcohol', 'Rückzahlung für Alkohol'), style: GText.body),
+              ),
+              const SizedBox(width: 12),
+              Text(chf(-order.refund), style: GText.number),
+            ],
+          ),
+          const SizedBox(height: 6),
+        ],
         Row(
           children: [
             Expanded(child: Text(payText(context, order), style: GText.body)),
-            Text(chf(order.total), style: GText.subheading),
+            Text(chf(order.total - order.refund), style: GText.subheading),
           ],
         ),
         if (_extras(context) case final extras when extras.isNotEmpty)
@@ -96,7 +108,7 @@ class OrderCustomer extends StatelessWidget {
                 else ...[
                   Text(order.place.line, style: GText.body),
                   if (townOf(order.place) case final town?) Text(town, style: GText.body),
-                  if (order.place.hint.isNotEmpty) Text(order.place.hint, style: GText.body),
+                  if (order.place.hint.isNotEmpty) Text(hintOf(context, order.place), style: GText.body),
                   if (order.courierNote.isNotEmpty) Text(order.courierNote, style: GText.body),
                   if (order.leaveAtDoor && order.minAge == 0)
                     Text(context.tr('Leave it at the door', 'Vor die Tür stellen'), style: GText.body),

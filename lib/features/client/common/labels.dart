@@ -82,16 +82,6 @@ String allergenLabel(BuildContext context, String code) => switch (code) {
 /// "Clarastrasse 12" out of "Clarastrasse 12, 4058 Basel".
 String streetOf(Place place) => place.line.split(',').first;
 
-/// Floor and bell. The saved places of the demo are written in English.
-String hintOf(BuildContext context, Place place) => switch (place.hint) {
-  '3rd floor, bell "Meier"' => context.tr(
-    place.hint,
-    '3. Stock, Klingel «Meier»',
-  ),
-  'Reception' => context.tr(place.hint, 'Empfang'),
-  _ => place.hint,
-};
-
 String townOf(Place place) {
   final parts = place.line.split(',');
   return parts.length > 1 ? parts.last.trim() : '${place.postcode} Basel';
