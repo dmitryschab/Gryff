@@ -40,6 +40,8 @@ flutter test
 - The other 14 restaurants, both delivery companies, all couriers and all customers are made up.
 - The plate pictures are AI-made placeholders, to be replaced by the restaurants' own photos.
 - Delivery fees, partner prices and wages are placeholders.
+- One app for everybody is a demo shortcut. Real deliveries by a partner company need a separate app for that company
+  first, see [Before real use](docs/ARCHITECTURE.md#before-real-use-partner-companies-get-their-own-app).
 
 ## Credits
 

@@ -187,3 +187,23 @@ Monday to Saturday, 5 to 11. When nobody is left to ask, those who said no can b
 
 A person in the courier role plays a courier (`beCourier`) or the dispatcher of a partner company
 (`beDispatcher`). `DemoDirector` plays everybody else.
+
+## Before real use: partner companies get their own app
+
+**Precondition for production, not for the demo.** The demo stays one app that holds all roles. Before a partner
+company makes its first real, paid delivery, both of these must be true:
+
+1. The partner's dispatcher and drivers work in the partner's own app, which the partner orders, pays for and runs.
+   Its drivers never open Gryff.
+2. The labour office of Basel-Stadt (AWA) has confirmed the setup in writing, live map included, and has said
+   what the federal rules of summer 2026 on staff leasing to taxi and food platforms require.
+
+| Crosses between the two apps | Never crosses |
+|---|---|
+| to the partner: pick-up, drop-off, time the food is ready, agreed price | orders from Gryff to a driver |
+| to Gryff: accepted or declined, the partner's own times, picked up, delivered, problem | the driver's name, chat, calls, ratings |
+| to Gryff: the car's position, only from pick-up to drop-off, never stored | the route driven, positions before or after |
+
+The demo does not follow this yet. For partner deliveries it still has the driver's screens inside Gryff, shows the
+driver's first name, offers chat and call buttons, asks for delivery stars, shows the restaurant the car before
+pick-up, and works out the minutes itself. Own couriers of a restaurant are not affected.
