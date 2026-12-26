@@ -1,4 +1,4 @@
-# Does the app still build for iPhones? Runs the same steps as docs/IOS.md, without signing.
+# Does the app still build for iPhones, and does it start on one? Same steps as docs/IOS.md, without signing.
 name: iOS build
 on:
   push:
@@ -28,3 +28,24 @@ jobs:
       - run: flutter analyze lib
       - run: flutter test test/core
       - run: flutter build ios --release --no-codesign
+      - run: flutter build ios --simulator --debug
+      - name: Start it on a simulated iPhone
+        run: |
+          phone=$(xcrun simctl list devices available -j | python3 -c "import json, sys; d = json.load(sys.stdin)['devices']; print([p['udid'] for r in sorted(d) if 'iOS' in r for p in d[r] if p['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$phone"
+          xcrun simctl bootstatus "$phone" -b
+          xcrun simctl install "$phone" build/ios/iphonesimulator/Runner.app
+          xcrun simctl launch "$phone" ch.gryff.app
+          for try in 1 2 3 4 5 6; do
+            sleep 15
+            xcrun simctl io "$phone" screenshot iphone.png
+            sips -s format bmp --matchTo '/System/Library/ColorSync/Profiles/sRGB Profile.icc' iphone.png --out iphone.bmp
+            python3 tool/ci/start_screen.py iphone.bmp && exit 0
+          done
+          exit 1
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: iphone
+          path: iphone.png
+          if-no-files-found: ignore
