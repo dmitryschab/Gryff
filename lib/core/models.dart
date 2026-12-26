@@ -21,6 +21,9 @@ enum Vehicle {
   final double kmh;
 
   bool get isCar => this == car;
+
+  /// Not allowed in the car-free inner city outside delivery hours.
+  bool get isMotor => this == scooter || this == car;
   String get asset => 'assets/sprites/$name.webp';
 
   String label(BuildContext context) => switch (this) {
@@ -225,52 +228,71 @@ class Place {
 
 // ---------------------------------------------------------------- couriers
 
-enum CourierTeam { own, partner }
-
-class Earning {
-  const Earning({
-    required this.at,
-    required this.pay,
-    required this.tip,
-    required this.restaurant,
-    required this.meters,
-  });
+/// A finished delivery in a courier's day. No customer data in here.
+class DoneJob {
+  const DoneJob({required this.at, required this.tip, required this.restaurant, required this.meters});
 
   final DateTime at;
-  final double pay;
   final double tip;
   final String restaurant;
   final double meters;
 }
 
+/// One day of a courier. Everybody is employed and paid by the hour.
+class DayWork {
+  const DayWork({required this.day, required this.worked, required this.jobs, required this.tips});
+
+  final DateTime day;
+  final Duration worked;
+  final int jobs;
+  final double tips;
+
+  double get wage => worked.inMinutes / 60 * Pricing.wagePerHour;
+}
+
+/// A delivery company that works with the restaurants. A restaurant books the
+/// company, never one of its drivers: the company accepts or declines, decides
+/// who goes and pays them.
+class Partner {
+  const Partner({
+    required this.id,
+    required this.name,
+    required this.about,
+    required this.color,
+    required this.phone,
+  });
+
+  final String id;
+  final String name;
+  final Txt about;
+  final Color color;
+  final String phone;
+}
+
+/// Somebody who delivers: on a restaurant's own team or with a [Partner].
 class Courier {
   Courier({
     required this.id,
     required this.name,
     required this.vehicle,
-    required this.team,
     required this.position,
     required this.color,
     this.restaurantId,
-    this.fleet,
+    this.partnerId,
     this.phone = '',
-    this.rating = 4.8,
     this.jobs = 0,
     this.online = true,
-  });
+    this.workedBefore = Duration.zero,
+  }) : assert((restaurantId == null) != (partnerId == null), 'exactly one employer');
 
   final String id;
   String name;
   Vehicle vehicle;
-  final CourierTeam team;
 
-  /// Only for [CourierTeam.own].
+  /// The employer is either this restaurant or [partnerId].
   final String? restaurantId;
-
-  /// Company the partner drives for, `null` for an independent one.
-  final String? fleet;
+  final String? partnerId;
   String phone;
-  double rating;
   int jobs;
   bool online;
   final Color color;
@@ -281,13 +303,19 @@ class Courier {
 
   /// The order this courier was offered or is working on.
   String? orderId;
-  final List<Earning> earnings = [];
+  final List<DoneJob> done = [];
 
-  bool get isPartner => team == CourierTeam.partner;
+  /// Work today before the current turn, and when that turn began.
+  Duration workedBefore;
+  DateTime? onlineSince;
+
+  bool get isPartner => partnerId != null;
   bool get free => online && orderId == null;
   String get initials => name.isEmpty ? '?' : name.characters.first;
 
   LatLng positionAt(DateTime now) => ride?.positionAt(now) ?? position;
+  Duration workedAt(DateTime now) =>
+      workedBefore + (online && onlineSince != null ? now.difference(onlineSince!) : Duration.zero);
 }
 
 // ------------------------------------------------------------------ orders
@@ -337,19 +365,20 @@ enum OrderEventKind {
   courierAtRestaurant,
   pickedUp,
   arrived,
+  alcoholKept,
   delivered,
   declined,
   cancelled,
 }
 
 class OrderEvent {
-  const OrderEvent(this.kind, this.at, {this.courier});
+  const OrderEvent(this.kind, this.at, {this.who});
 
   final OrderEventKind kind;
   final DateTime at;
 
-  /// Name of the courier it is about.
-  final String? courier;
+  /// Name of the courier or the partner company it is about.
+  final String? who;
 }
 
 class Order {
@@ -419,6 +448,10 @@ class Order {
   DateTime? readyAt;
   DateTime? deliveredAt;
 
+  /// The delivery company that was asked, `null` for the own team.
+  String? partnerId;
+
+  /// Who rides. With a partner this is empty until the company has decided.
   String? courierId;
   DateTime? offeredAt;
   DateTime? offerUntil;
@@ -426,11 +459,19 @@ class Order {
   final List<OrderEvent> events = [];
 
   int? foodStars;
-  int? courierStars;
+
+  /// For the delivery as a service, not for the person.
+  int? deliveryStars;
+
+  /// The age check at the door failed, so the alcohol goes back.
+  bool alcoholKept = false;
 
   double get subtotal => lines.fold(0, (sum, l) => sum + l.total);
   double get total => subtotal + deliveryFee + smallOrderFee + tip;
   int get itemCount => lines.fold(0, (sum, l) => sum + l.quantity);
+
+  /// Paid back for alcohol that was not handed over.
+  double get refund => alcoholKept ? lines.where((l) => l.dish.alcohol > 0).fold(0, (sum, l) => sum + l.total) : 0;
 
   /// Highest minimum age of all lines: 0, 16 or 18.
   int get minAge => lines.fold(0, (age, l) => l.dish.alcohol > age ? l.dish.alcohol : age);

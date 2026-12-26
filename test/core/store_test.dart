@@ -49,6 +49,7 @@ Restaurant _restaurant(String id, double lat, double lng) => Restaurant(
 
 void main() {
   late DateTime time;
+  late FakeGeo geo;
   late GryffStore store;
   late DemoDirector director;
 
@@ -56,7 +57,7 @@ void main() {
     time = DateTime(2026, 12, 26, 19);
     store = GryffStore(
       restaurants: [_restaurant('kiatoria', 47.5660, 7.5660), _restaurant('other', 47.5560, 7.5890)],
-      geo: FakeGeo(),
+      geo: geo = FakeGeo(),
       clock: () => time,
     );
     director = DemoDirector(store);
@@ -94,7 +95,7 @@ void main() {
     expect(store.courierOf(o)!.free, isTrue);
   });
 
-  test('restaurant by hand: accept, offer, declined, offer again, ready, delivered', () {
+  test('restaurant by hand: own courier declines, partner company delivers', () {
     store.enter(AppRole.customer);
     final o = order();
     store.enter(AppRole.restaurant);
@@ -103,26 +104,88 @@ void main() {
     expect(store.waitingFor(AppRole.restaurant), greaterThan(0));
 
     store.accept(o, 15);
-    final luca = store.courier('o-luca')!, arben = store.courier('p-arben')!;
+    final luca = store.courier('o-luca')!, cars = store.partner('citycars')!;
+    expect(store.offer(o, store.courier('p-arben')!), isFalse, reason: 'a partner driver is never booked by name');
     expect(store.offer(o, luca), isTrue);
-    expect(store.offer(o, arben), isFalse, reason: 'one offer at a time');
+    expect(store.request(o, cars), isFalse, reason: 'one question at a time');
     store.declineOffer(o);
     expect(o.needsCourier, isTrue);
     expect(luca.free, isTrue);
-    expect(store.courierOptions(o).firstWhere((c) => c.courier == luca).declined, isTrue);
+    expect(store.dispatchOptions(o).firstWhere((d) => d.courier == luca).hurdle, Hurdle.declined);
 
-    expect(store.offer(o, arben), isTrue);
+    expect(store.request(o, cars), isTrue);
+    expect(o.courierId, isNull, reason: 'the company decides who goes');
     run(() => o.courierState == CourierState.atRestaurant);
+    expect(store.courierOf(o)!.partnerId, 'citycars');
+    expect(o.events.map((e) => e.who), contains('City Cars'));
     expect(store.confirmPickup(o), isFalse, reason: 'the food is not ready');
     store.markReady(o);
     run(() => !o.active);
     expect(o.phase, OrderPhase.delivered);
-    expect(arben.earnings.single.tip, 2);
+    expect(store.courierOf(o)!.done.single.tip, 2);
+  });
+
+  test('partner dispatcher by hand: picks, driver declines, picks again', () {
+    store.enter(AppRole.courier);
+    store.beDispatcher('citycars');
+    run(() => store.requestsFor('citycars').isNotEmpty, seconds: 60);
+    final o = store.requestsFor('citycars').first;
+    run(() => store.now().second % 20 == 5);
+    expect(o.courierId, isNull, reason: 'nobody decides for the dispatcher');
+    expect(store.waitingFor(AppRole.courier), greaterThan(0));
+
+    expect(store.dispatch(o, store.courier('p-timo')!), isFalse, reason: 'works for another company');
+    final first = store.driversFor(o, 'citycars').first.courier!;
+    expect(store.dispatch(o, first), isTrue);
+    store.declineOffer(o);
+    expect(store.requestsFor('citycars'), contains(o), reason: 'the question goes back to the company');
+    expect(first.free, isTrue);
+
+    final second = store.driversFor(o, 'citycars').first;
+    expect(second.hurdle, isNull);
+    expect(second.courier, isNot(first));
+    store.dispatch(o, second.courier!);
+    run(() => o.phase == OrderPhase.delivered);
+    expect(o.courierId, second.id);
+  });
+
+  test('a company that declines or stays silent frees the order', () {
+    store.enter(AppRole.restaurant);
+    store.autopilot = false;
+    final o = store.spawnOrder('kiatoria');
+    store.accept(o, 10);
+    final cars = store.partner('citycars')!, bikes = store.partner('rhyvelo')!;
+    store.request(o, cars);
+    store.declineRequest(o);
+    expect(o.needsCourier, isTrue);
+    expect(store.request(o, cars), isFalse);
+    expect(store.request(o, bikes), isTrue);
+    time = time.add(GryffStore.offerTime + const Duration(seconds: 1));
+    director.step();
+    expect(o.needsCourier, isTrue);
+    expect(o.partnerId, isNull);
+  });
+
+  test('cars and scooters stay out of the car-free inner city, except in the morning', () {
+    geo.zone = true;
+    store.enter(AppRole.restaurant);
+    final o = store.spawnOrder('kiatoria');
+    store.accept(o, 10);
+    Hurdle? hurdle(String id) => store.dispatchOptions(o).firstWhere((d) => d.id == id).hurdle;
+    expect(hurdle('citycars'), Hurdle.carFreeZone);
+    expect(hurdle('o-mina'), Hurdle.carFreeZone);
+    expect(hurdle('o-luca'), isNull);
+    expect(hurdle('rhyvelo'), isNull);
+    expect(store.offer(o, store.courier('o-mina')!), isFalse);
+    time = DateTime(2026, 12, 28, 9); // a Monday
+    expect(hurdle('o-mina'), isNull);
+    time = DateTime(2026, 12, 27, 9); // a Sunday
+    expect(hurdle('o-mina'), Hurdle.carFreeZone);
   });
 
   test('courier by hand: nothing moves on without the courier', () {
     store.enter(AppRole.courier);
-    run(() => store.jobOf(store.me)?.courierState == CourierState.offered, seconds: 30);
+    run(() => store.jobOf(store.me)?.courierState == CourierState.offered, seconds: 40);
     final o = store.jobOf(store.me)!;
     store.acceptOffer(o);
     run(() => o.courierState == CourierState.atRestaurant && o.kitchen == KitchenState.ready);
@@ -132,12 +195,36 @@ void main() {
     run(() => o.courierState == CourierState.atCustomer);
     store.confirmDelivered(o);
     expect(o.phase, OrderPhase.delivered);
-    expect(store.weekPay(store.me).last, greaterThan(5));
+    expect(store.workWeek(store.me).last.jobs, 1);
+    expect(store.workWeek(store.me).last.wage, greaterThan(20));
+  });
+
+  test('alcohol stays with the courier when the age check fails', () {
+    store.enter(AppRole.courier);
+    final beer = store.restaurant('kiatoria').dishes.last, roll = store.restaurant('kiatoria').dishes.first;
+    store.addToBasket(Line(dish: roll, unitPrice: 18.5));
+    store.addToBasket(Line(dish: beer, unitPrice: 6, quantity: 2));
+    final o = store.placeOrder();
+    store.accept(o, 5);
+    store.offer(o, store.courier('o-luca')!);
+    store.keepAlcohol(o);
+    expect(o.alcoholKept, isFalse, reason: 'only at the door');
+    store.beCourier('o-luca');
+    store.acceptOffer(o);
+    store.markReady(o);
+    store.arriveAtRestaurant(o);
+    store.confirmPickup(o);
+    store.arriveAtCustomer(o);
+    store.keepAlcohol(o);
+    store.confirmDelivered(o);
+    expect(o.refund, 12);
+    expect(o.phase, OrderPhase.delivered);
   });
 
   test('an unanswered offer runs out and the courier is free again', () {
     store.enter(AppRole.courier);
     store.autopilot = false;
+    store.beCourier('o-luca');
     final o = store.spawnOrder('kiatoria');
     store.accept(o, 10);
     store.offer(o, store.me);
@@ -185,6 +272,17 @@ void main() {
     expect(store.week('kiatoria').last.orders, 5);
   });
 
+  test('VAT: the delivery fee follows the dishes, split by value', () {
+    final dishes = store.restaurant('kiatoria').dishes.toList();
+    store.addToBasket(Line(dish: dishes[0], unitPrice: 75));
+    store.addToBasket(Line(dish: dishes[1], unitPrice: 25));
+    final o = store.placeOrder();
+    final fee = o.deliveryFee;
+    expect(fee, greaterThan(0));
+    expect(o.vatIncluded[Pricing.vatFood], closeTo((75 + fee * 0.75) * 0.026 / 1.026, 0.001));
+    expect(o.vatIncluded[Pricing.vatStandard], closeTo((25 + fee * 0.25) * 0.081 / 1.081, 0.001));
+  });
+
   test('VAT: alcohol at the standard rate, the rest reduced', () {
     final dishes = store.restaurant('kiatoria').dishes.toList();
     store.addToBasket(Line(dish: dishes[0], unitPrice: 100));
@@ -199,7 +297,8 @@ void main() {
     store.enter(AppRole.customer);
     final o = order();
     store.accept(o, 20);
-    store.offer(o, store.courier('p-elena')!);
+    store.request(o, store.partner('citycars')!);
+    store.dispatch(o, store.courier('p-elena')!);
     store.acceptOffer(o);
     time = time.add(const Duration(seconds: 7));
     final ride = store.rideOf(o)!.progressAt(time), pot = o.cookedAt(time), eta = store.etaOf(o);

@@ -37,29 +37,41 @@ class Quote {
   }
 }
 
-/// One line in the "Who delivers?" list.
-class CourierOption {
-  const CourierOption({
-    required this.courier,
-    required this.eta,
-    required this.meters,
-    required this.price,
-    required this.available,
-    required this.declined,
-  });
+/// Why somebody in the "Who delivers?" list cannot be asked right now.
+enum Hurdle {
+  /// Not working, or no vehicle on the road.
+  offDuty,
 
-  final Courier courier;
+  /// On another delivery.
+  busy,
 
-  /// Time until the courier reaches the restaurant.
+  /// Said no to this order already.
+  declined,
+
+  /// Motor vehicles may not enter the car-free inner city at this hour.
+  carFreeZone,
+}
+
+/// One line in the "Who delivers?" list: either somebody from the own team or
+/// a partner company, never a single driver of that company.
+class DispatchOption {
+  const DispatchOption({this.courier, this.partner, required this.eta, required this.price, this.hurdle})
+    : assert((courier == null) != (partner == null), 'either a courier or a partner');
+
+  final Courier? courier;
+  final Partner? partner;
+
+  /// Estimate until somebody is at the restaurant.
   final Duration eta;
-  final double meters;
 
   /// What the restaurant pays for this delivery. Zero for its own team.
   final double price;
-  final bool available;
 
-  /// Already said no to this order.
-  final bool declined;
+  /// `null` when it can be asked.
+  final Hurdle? hurdle;
+
+  String get id => courier?.id ?? partner!.id;
+  String get name => courier?.name ?? partner!.name;
 }
 
 class DaySales {
@@ -94,7 +106,7 @@ class GryffStore extends ChangeNotifier {
     address = places.first;
     couriers
       ..clear()
-      ..addAll(Seed.couriers(restaurants));
+      ..addAll(Seed.couriers(restaurants, now()));
     orders.clear();
     basket.clear();
     basketRestaurantId = null;
@@ -106,9 +118,10 @@ class GryffStore extends ChangeNotifier {
     _boards.clear();
     favouritePartners
       ..clear()
-      ..addAll({'p-arben', 'p-timo'});
+      ..add('citycars');
     operatorRestaurantId = Seed.defaultRestaurant;
     meId = Seed.defaultCourier;
+    dispatcherFor = null;
     _nextNumber = 412;
   }
 
@@ -151,7 +164,13 @@ class GryffStore extends ChangeNotifier {
           .where((o) => o.active && (o.kitchen == KitchenState.waiting || o.needsCourier))
           .length,
     AppRole.courier =>
-      orders.where((o) => o.courierState == CourierState.offered && (o.courierId == meId || !autopilot)).length,
+      orders
+          .where(
+            (o) =>
+                o.courierState == CourierState.offered &&
+                (!autopilot || o.courierId == meId || (dispatcherFor != null && o.partnerId == dispatcherFor)),
+          )
+          .length,
   };
 
   Duration real(Duration nominal) =>
@@ -305,9 +324,9 @@ class GryffStore extends ChangeNotifier {
   List<Order> get myOrders => orders.where((o) => o.mine).toList().reversed.toList();
   Order? get myLiveOrder => myOrders.where((o) => o.active).firstOrNull;
 
-  void rate(Order order, {int? food, int? courier}) => update(() {
+  void rate(Order order, {int? food, int? delivery}) => update(() {
     order.foodStars = food ?? order.foodStars;
-    order.courierStars = courier ?? order.courierStars;
+    order.deliveryStars = delivery ?? order.deliveryStars;
   });
 
   /// The customer can cancel until the restaurant has accepted.
@@ -327,6 +346,7 @@ class GryffStore extends ChangeNotifier {
   Order? order(String? id) => orders.where((o) => o.id == id).firstOrNull;
 
   Courier? courierOf(Order order) => courier(order.courierId);
+  Partner? partnerOf(Order order) => partner(order.partnerId);
 
   Ride? rideOf(Order order) {
     final c = courierOf(order);
@@ -378,11 +398,11 @@ class GryffStore extends ChangeNotifier {
     return order;
   }
 
-  void _log(Order order, OrderEventKind kind, [Courier? courier]) =>
-      order.events.add(OrderEvent(kind, now(), courier: courier?.name));
+  void _log(Order order, OrderEventKind kind, [String? who]) =>
+      order.events.add(OrderEvent(kind, now(), who: who));
 
-  /// An order from a made-up customer.
-  Order spawnOrder(String restaurantId, {DateTime? placedAt}) {
+  /// An order from a made-up customer, at an address the [vehicle] may reach.
+  Order spawnOrder(String restaurantId, {DateTime? placedAt, Vehicle? vehicle}) {
     final r = restaurant(restaurantId);
     final dishes = r.dishes.where((d) => !soldOut.contains(d.id)).toList();
     final popular = dishes.where((d) => d.popular).toList();
@@ -401,11 +421,15 @@ class GryffStore extends ChangeNotifier {
         ),
       );
     }
+    var place = Seed.randomPlace(geo, _random);
+    for (var i = 0; i < 20 && (vehicle?.isMotor ?? false) && geo.inCarFreeZone(place.position); i++) {
+      place = Seed.randomPlace(geo, _random);
+    }
     final order = _newOrder(
       r,
       lines: lines,
       customer: Seed.customers[_random.nextInt(Seed.customers.length)],
-      place: Seed.randomPlace(geo, _random),
+      place: place,
       tip: Pricing.tips[_random.nextInt(Pricing.tips.length)],
       pay: PayWith.values[_random.nextInt(3)],
       leaveAtDoor: _random.nextInt(3) == 0,
@@ -479,59 +503,110 @@ class GryffStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Everybody who could deliver this order, own team first, quickest first.
-  List<CourierOption> courierOptions(Order order) {
-    final r = restaurant(order.restaurantId);
-    final t = now();
-    final list = [
-      for (final c in couriers)
-        if (c.isPartner || c.restaurantId == r.id)
-          () {
-            final meters = metersBetween(c.positionAt(t), r.position);
-            return CourierOption(
-              courier: c,
-              eta: _rideTime(meters, c.vehicle),
-              meters: meters,
-              price: c.isPartner ? Pricing.partnerPrice(order.meters) : 0,
-              available: c.free,
-              declined: order.declinedBy.contains(c.id),
-            );
-          }(),
-    ];
-    int rank(CourierOption o) => (o.courier.isPartner ? 4 : 0) + (o.available ? 0 : 2) + (o.declined ? 1 : 0);
-    list.sort((a, b) => rank(a) != rank(b) ? rank(a) - rank(b) : a.eta.compareTo(b.eta));
-    return list;
+  /// Cars and scooters may enter the inner city from Monday to Saturday, 5 to 11.
+  static bool motorsAllowedInCentre(DateTime t) => t.weekday != DateTime.sunday && t.hour >= 5 && t.hour < 11;
+
+  /// The restaurant or the customer lies in the car-free inner city.
+  bool touchesCarFreeZone(Order order) =>
+      restaurant(order.restaurantId).carFreeZone || geo.inCarFreeZone(order.place.position);
+
+  bool _barred(Order order, Vehicle vehicle) =>
+      vehicle.isMotor && touchesCarFreeZone(order) && !motorsAllowedInCentre(now());
+
+  Hurdle? _hurdle(Order order, Courier c) {
+    if (!c.online) return Hurdle.offDuty;
+    if (_barred(order, c.vehicle)) return Hurdle.carFreeZone;
+    if (order.declinedBy.contains(c.id)) return Hurdle.declined;
+    return c.free ? null : Hurdle.busy;
   }
 
-  /// Asks one courier. They accept or decline.
+  Duration rideToRestaurant(Order order, Courier c) =>
+      _rideTime(metersBetween(c.positionAt(now()), restaurant(order.restaurantId).position), c.vehicle);
+
+  /// The drivers of a partner company for its dispatcher, best choice first.
+  List<DispatchOption> driversFor(Order order, String partnerId) => _sorted([
+    for (final c in driversOf(partnerId))
+      DispatchOption(courier: c, eta: rideToRestaurant(order, c), price: 0, hurdle: _hurdle(order, c)),
+  ]);
+
+  /// Everybody the restaurant can ask: its own people and the partner companies.
+  List<DispatchOption> dispatchOptions(Order order) {
+    final own = [
+      for (final c in team(order.restaurantId))
+        DispatchOption(courier: c, eta: rideToRestaurant(order, c), price: 0, hurdle: _hurdle(order, c)),
+    ];
+    final companies = [
+      for (final p in partners)
+        () {
+          final best = driversFor(order, p.id).first;
+          return DispatchOption(
+            partner: p,
+            // The company needs a moment to decide.
+            eta: best.eta + const Duration(minutes: 2),
+            price: Pricing.partnerPrice(order.meters),
+            hurdle: order.declinedBy.contains(p.id) ? Hurdle.declined : best.hurdle,
+          );
+        }(),
+    ];
+    return [..._sorted(own), ..._sorted(companies)];
+  }
+
+  List<DispatchOption> _sorted(List<DispatchOption> list) => list
+    ..sort((a, b) {
+      if ((a.hurdle == null) != (b.hurdle == null)) return a.hurdle == null ? -1 : 1;
+      return a.eta.compareTo(b.eta);
+    });
+
+  bool _canAsk(Order order) => order.needsCourier && order.kitchen != KitchenState.waiting;
+
+  void _ask(Order order) => order
+    ..courierState = CourierState.offered
+    ..offeredAt = now()
+    ..offerUntil = now().add(offerTime);
+
+  /// Asks somebody from the own team. They accept or decline.
   bool offer(Order order, Courier courier) {
-    if (!order.needsCourier || order.kitchen == KitchenState.waiting || !courier.free) return false;
-    order
-      ..courierId = courier.id
-      ..courierState = CourierState.offered
-      ..offeredAt = now()
-      ..offerUntil = now().add(offerTime);
+    if (!_canAsk(order) || courier.restaurantId != order.restaurantId || _hurdle(order, courier) != null) {
+      return false;
+    }
+    _ask(order);
+    order.courierId = courier.id;
     courier.orderId = order.id;
-    _log(order, OrderEventKind.offered, courier);
+    _log(order, OrderEventKind.offered, courier.name);
+    notifyListeners();
+    return true;
+  }
+
+  /// Asks a partner company. It accepts or declines and decides who goes.
+  bool request(Order order, Partner partner) {
+    if (!_canAsk(order) || order.declinedBy.contains(partner.id)) return false;
+    _ask(order);
+    order.partnerId = partner.id;
+    _log(order, OrderEventKind.offered, partner.name);
     notifyListeners();
     return true;
   }
 
   /// Takes the job back while the food is still in the restaurant.
   void releaseCourier(Order order) {
-    final c = courierOf(order);
-    if (c == null || order.kitchen == KitchenState.handedOver) return;
-    _free(c);
-    order
-      ..courierId = null
-      ..courierState = CourierState.none;
+    if (order.courierState == CourierState.none || order.kitchen == KitchenState.handedOver) return;
+    _dropCourier(order);
     notifyListeners();
   }
 
-  void toggleFavouritePartner(String courierId) => update(
-    () => favouritePartners.contains(courierId)
-        ? favouritePartners.remove(courierId)
-        : favouritePartners.add(courierId),
+  void _dropCourier(Order order) {
+    final c = courierOf(order);
+    if (c != null) _free(c);
+    order
+      ..courierId = null
+      ..partnerId = null
+      ..courierState = CourierState.none;
+  }
+
+  void toggleFavouritePartner(String partnerId) => update(
+    () => favouritePartners.contains(partnerId)
+        ? favouritePartners.remove(partnerId)
+        : favouritePartners.add(partnerId),
   );
 
   /// Last seven days, today last.
@@ -555,7 +630,7 @@ class GryffStore extends ChangeNotifier {
         day: today,
         orders: done.length,
         sales: done.fold<double>(0, (sum, o) => sum + o.subtotal),
-        byPartners: done.where((o) => courierOf(o)?.isPartner ?? false).length,
+        byPartners: done.where((o) => o.partnerId != null).length,
       ),
     ];
   }
@@ -567,26 +642,24 @@ class GryffStore extends ChangeNotifier {
     DateTime ago(int minutes) => t.subtract(Duration(minutes: minutes));
     for (final minutes in [168, 141, 117, 96, 73]) {
       final o = spawnOrder(restaurantId, placedAt: ago(minutes));
-      final c = (minutes.isEven ? partners : team(restaurantId)).firstOrNull;
+      final c = (minutes.isEven ? driversOf('citycars') : team(restaurantId)).firstOrNull;
       o
         ..kitchen = KitchenState.handedOver
         ..courierState = CourierState.delivered
         ..courierId = c?.id
+        ..partnerId = c?.partnerId
         ..acceptedAt = ago(minutes - 1)
         ..readyAt = ago(minutes - 19)
         ..deliveredAt = ago(minutes - 31);
       o.events
         ..add(OrderEvent(OrderEventKind.accepted, ago(minutes - 1)))
         ..add(OrderEvent(OrderEventKind.ready, ago(minutes - 19)))
-        ..add(OrderEvent(OrderEventKind.pickedUp, ago(minutes - 21), courier: c?.name))
-        ..add(OrderEvent(OrderEventKind.delivered, ago(minutes - 31), courier: c?.name));
+        ..add(OrderEvent(OrderEventKind.pickedUp, ago(minutes - 21), who: c?.name))
+        ..add(OrderEvent(OrderEventKind.delivered, ago(minutes - 31), who: c?.name));
     }
-    void send(Order o, String courierId) {
-      final c = courier(courierId);
-      if (c != null && c.free) {
-        offer(o, c);
-        acceptOffer(o);
-      }
+    void send(Order o, String driverId) {
+      final driver = courier(driverId)!;
+      if (request(o, partner(driver.partnerId)!) && dispatch(o, driver)) acceptOffer(o);
     }
 
     final riding = spawnOrder(restaurantId, placedAt: ago(26));
@@ -607,18 +680,38 @@ class GryffStore extends ChangeNotifier {
   // ------------------------------------------------------------- couriers
 
   final List<Courier> couriers = [];
+  List<Partner> get partners => Seed.partners;
+
+  /// Which courier the person holding the phone plays.
   String meId = Seed.defaultCourier;
 
+  /// Set while that person plays the dispatcher of a partner company instead.
+  String? dispatcherFor;
+
   Courier? courier(String? id) => couriers.where((c) => c.id == id).firstOrNull;
+  Partner? partner(String? id) => partners.where((p) => p.id == id).firstOrNull;
   Courier get me => courier(meId) ?? couriers.first;
 
-  List<Courier> team(String restaurantId) =>
-      couriers.where((c) => !c.isPartner && c.restaurantId == restaurantId).toList();
-  List<Courier> get partners => couriers.where((c) => c.isPartner).toList();
+  List<Courier> team(String restaurantId) => couriers.where((c) => c.restaurantId == restaurantId).toList();
+  List<Courier> driversOf(String partnerId) => couriers.where((c) => c.partnerId == partnerId).toList();
 
-  void beCourier(String id) => update(() => meId = id);
+  /// Name of the restaurant or the company the courier works for.
+  String employerOf(Courier c) => partner(c.partnerId)?.name ?? restaurant(c.restaurantId!).name;
 
-  void setOnline(Courier courier, bool online) => update(() => courier.online = online);
+  void beCourier(String id) => update(() {
+    meId = id;
+    dispatcherFor = null;
+  });
+
+  void beDispatcher(String partnerId) => update(() => dispatcherFor = partnerId);
+
+  void setOnline(Courier courier, bool online) => update(() {
+    if (courier.online == online) return;
+    courier
+      ..workedBefore = courier.workedAt(now())
+      ..online = online
+      ..onlineSince = online ? now() : null;
+  });
 
   Courier addToTeam(String restaurantId, {required String name, required Vehicle vehicle, String phone = ''}) {
     final r = restaurant(restaurantId);
@@ -626,13 +719,11 @@ class GryffStore extends ChangeNotifier {
       id: 'o-$restaurantId-${couriers.length}',
       name: name,
       vehicle: vehicle,
-      team: CourierTeam.own,
       restaurantId: restaurantId,
       position: r.position,
       color: r.color,
       phone: phone,
-      rating: 5,
-    );
+    )..onlineSince = now();
     couriers.add(c);
     notifyListeners();
     return c;
@@ -646,24 +737,64 @@ class GryffStore extends ChangeNotifier {
   /// The order the courier was offered or is working on.
   Order? jobOf(Courier courier) => order(courier.orderId);
 
+  /// Open questions to a partner company that its dispatcher has to answer.
+  List<Order> requestsFor(String partnerId) => orders
+      .where((o) => o.partnerId == partnerId && o.courierId == null && o.courierState == CourierState.offered)
+      .toList();
+
+  /// Running jobs of a partner company.
+  List<Order> jobsFor(String partnerId) =>
+      orders.where((o) => o.active && o.partnerId == partnerId && o.courierId != null).toList();
+
+  /// The partner company accepts and picks its driver, who then confirms.
+  bool dispatch(Order order, Courier driver) {
+    if (order.partnerId == null ||
+        order.partnerId != driver.partnerId ||
+        order.courierId != null ||
+        order.courierState != CourierState.offered ||
+        _hurdle(order, driver) != null) {
+      return false;
+    }
+    _ask(order);
+    order.courierId = driver.id;
+    driver.orderId = order.id;
+    notifyListeners();
+    return true;
+  }
+
+  /// The partner company does not want this order.
+  void declineRequest(Order order) {
+    final company = partnerOf(order);
+    if (company == null || order.courierState != CourierState.offered) return;
+    _dropCourier(order);
+    order.declinedBy.add(company.id);
+    _log(order, OrderEventKind.courierDeclined, company.name);
+    notifyListeners();
+  }
+
   void acceptOffer(Order order) {
     final c = courierOf(order);
     if (c == null || order.courierState != CourierState.offered) return;
     order.courierState = CourierState.toRestaurant;
     c.ride = _ride(c, restaurant(order.restaurantId).position);
-    _log(order, OrderEventKind.courierAccepted, c);
+    _log(order, OrderEventKind.courierAccepted, partnerOf(order)?.name ?? c.name);
     notifyListeners();
   }
 
+  /// Own team: the restaurant asks somebody else. Partner: the question goes
+  /// back to the company, and the restaurant notices nothing.
   void declineOffer(Order order) {
     final c = courierOf(order);
     if (c == null || order.courierState != CourierState.offered) return;
-    _free(c);
-    order
-      ..declinedBy.add(c.id)
-      ..courierId = null
-      ..courierState = CourierState.none;
-    _log(order, OrderEventKind.courierDeclined, c);
+    order.declinedBy.add(c.id);
+    if (c.isPartner) {
+      _free(c);
+      order.courierId = null;
+      _ask(order);
+    } else {
+      _dropCourier(order);
+      _log(order, OrderEventKind.courierDeclined, c.name);
+    }
     notifyListeners();
   }
 
@@ -674,7 +805,7 @@ class GryffStore extends ChangeNotifier {
       ..position = restaurant(order.restaurantId).position
       ..ride = null;
     order.courierState = CourierState.atRestaurant;
-    _log(order, OrderEventKind.courierAtRestaurant, c);
+    _log(order, OrderEventKind.courierAtRestaurant, c.name);
     notifyListeners();
   }
 
@@ -688,7 +819,7 @@ class GryffStore extends ChangeNotifier {
       ..kitchen = KitchenState.handedOver
       ..courierState = CourierState.toCustomer;
     c.ride = _ride(c, order.place.position);
-    _log(order, OrderEventKind.pickedUp, c);
+    _log(order, OrderEventKind.pickedUp, c.name);
     notifyListeners();
     return true;
   }
@@ -700,7 +831,15 @@ class GryffStore extends ChangeNotifier {
       ..position = order.place.position
       ..ride = null;
     order.courierState = CourierState.atCustomer;
-    _log(order, OrderEventKind.arrived, c);
+    _log(order, OrderEventKind.arrived, c.name);
+    notifyListeners();
+  }
+
+  /// Too young or no document: the alcohol goes back and is refunded, the rest is handed over.
+  void keepAlcohol(Order order) {
+    if (order.minAge == 0 || order.alcoholKept || order.courierState != CourierState.atCustomer) return;
+    order.alcoholKept = true;
+    _log(order, OrderEventKind.alcoholKept, courierOf(order)?.name);
     notifyListeners();
   }
 
@@ -712,26 +851,41 @@ class GryffStore extends ChangeNotifier {
       ..deliveredAt = now();
     c
       ..jobs += 1
-      ..earnings.add(
-        Earning(
+      ..done.add(
+        DoneJob(
           at: now(),
-          pay: c.isPartner ? Pricing.partnerPay(order.meters) : 0,
           tip: order.tip,
           restaurant: restaurant(order.restaurantId).name,
           meters: order.meters,
         ),
       );
     _free(c);
-    _log(order, OrderEventKind.delivered, c);
+    _log(order, OrderEventKind.delivered, c.name);
     notifyListeners();
   }
 
-  /// What the courier earned on the last seven days, today last.
-  List<double> weekPay(Courier c) {
+  /// The courier's last seven days, today last.
+  List<DayWork> workWeek(Courier c) {
     final random = math.Random(c.id.codeUnits.fold<int>(3, (a, b) => a * 31 + b & 0xFFFFFF));
+    final today = now();
     return [
-      for (var i = 0; i < 6; i++) random.nextInt(6) == 0 ? 0 : 60.0 + random.nextInt(90),
-      c.earnings.fold<double>(0, (sum, e) => sum + e.pay + e.tip),
+      for (var i = 6; i >= 1; i--)
+        () {
+          final off = random.nextInt(5) == 0;
+          final minutes = off ? 0 : 210 + random.nextInt(260);
+          return DayWork(
+            day: today.subtract(Duration(days: i)),
+            worked: Duration(minutes: minutes),
+            jobs: minutes ~/ 26,
+            tips: (minutes ~/ 26) * 1.5,
+          );
+        }(),
+      DayWork(
+        day: today,
+        worked: c.workedAt(today),
+        jobs: c.done.length,
+        tips: c.done.fold<double>(0, (sum, j) => sum + j.tip),
+      ),
     ];
   }
 
@@ -755,11 +909,15 @@ class GryffStore extends ChangeNotifier {
 
   /// Whoever opens the courier role should land on the job that is going on.
   void _becomeRelevantCourier() {
-    final open = orders.where((o) => o.active && o.courierId != null).toList().reversed;
+    if (dispatcherFor != null) return;
+    final open = orders.where((o) => o.active && o.courierState != CourierState.none).toList().reversed;
     final job =
         open.where((o) => o.mine).firstOrNull ??
         open.where((o) => o.courierState == CourierState.offered).firstOrNull;
-    if (job != null) meId = job.courierId!;
+    if (job == null) return;
+    // A company that has not decided yet will send whoever is best.
+    final id = job.courierId ?? driversFor(job, job.partnerId!).where((d) => d.hurdle == null).firstOrNull?.id;
+    if (id != null) meId = id;
   }
 
   // ----------------------------------------------------------------- time
@@ -782,7 +940,8 @@ class GryffStore extends ChangeNotifier {
       }
     }
     for (final o in orders) {
-      if (o.courierState == CourierState.offered && t.isAfter(o.offerUntil!)) declineOffer(o);
+      if (o.courierState != CourierState.offered || !t.isAfter(o.offerUntil!)) continue;
+      o.courierId == null ? declineRequest(o) : declineOffer(o);
     }
   }
 }

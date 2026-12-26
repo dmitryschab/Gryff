@@ -19,11 +19,15 @@ abstract final class Pricing {
     return gap > 5 ? 5 : gap;
   }
 
-  /// What the restaurant pays Gryff when a partner courier delivers.
-  static double partnerPrice(double meters) => _toFiveCents(6.50 + meters / 1000 * 1.20);
+  /// Price list of the delivery companies: fixed per zone and agreed in advance.
+  static const partnerZones = [(km: 2, price: 9.90), (km: 4, price: 12.90), (km: 99, price: 16.90)];
 
-  /// What a partner courier earns for the job, tip not included.
-  static double partnerPay(double meters) => _toFiveCents(6.00 + meters / 1000 * 1.10);
+  /// What the restaurant pays when a partner company delivers.
+  static double partnerPrice(double meters) =>
+      partnerZones.firstWhere((zone) => meters <= zone.km * 1000).price;
+
+  /// Hourly wage of couriers. The cantonal minimum with holiday pay is just below it.
+  static const wagePerHour = 24.50;
 
   static const tips = [0.0, 1.0, 2.0, 4.0];
 
@@ -31,19 +35,17 @@ abstract final class Pricing {
   static const vatFood = 0.026;
   static const vatStandard = 0.081;
 
-  /// VAT contained in an order, keyed by rate. The tip carries none.
+  /// VAT contained in an order, keyed by rate. Delivery and small order fee
+  /// follow the dishes, split by value. The tip carries none.
   static Map<double, double> vatIncluded(Order order) {
-    var alcohol = 0.0;
-    for (final line in order.lines) {
-      if (line.dish.alcohol > 0) alcohol += line.total;
-    }
-    final food = order.subtotal - alcohol + order.deliveryFee + order.smallOrderFee;
+    if (order.subtotal <= 0) return const {};
+    final share = 1 + (order.deliveryFee + order.smallOrderFee) / order.subtotal;
+    final drinks = order.lines.where((l) => l.dish.alcohol > 0).fold<double>(0, (sum, l) => sum + l.total);
+    final alcohol = drinks * share;
+    final food = (order.subtotal - drinks) * share;
     return {
       if (food > 0) vatFood: food * vatFood / (1 + vatFood),
       if (alcohol > 0) vatStandard: alcohol * vatStandard / (1 + vatStandard),
     };
   }
-
-  /// The smallest Swiss coin is five Rappen.
-  static double _toFiveCents(double value) => (value * 20).round() / 20;
 }

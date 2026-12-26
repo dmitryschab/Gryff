@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tool/brand/build_brand.py -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.2206"
+        android:scaleY="0.2206"
+        android:translateX="28.671"
+        android:translateY="26.576">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M27.03 96.34L40 14L84.2 53.26A88 88 0 0 1 180.21 95L108.14 88.19A44 44 0 1 0 104 176V151H178A46 54 0 0 1 218 224A52 52 0 0 0 175.19 190.73A88 88 0 0 1 27.03 96.34ZM122 121A16 16 0 1 1 154 121A16 16 0 1 1 122 121Z" />
+    </group>
+</vector>

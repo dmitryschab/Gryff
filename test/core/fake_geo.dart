@@ -14,8 +14,11 @@ class FakeGeo implements BaselGeo {
   @override
   List<AddressHit> searchAddress(String query, {int limit = 8}) => [nearestAddress(BaselGeo.center)];
 
+  /// Pretends that every address lies in the car-free inner city.
+  bool zone = false;
+
   @override
-  bool inCarFreeZone(LatLng point) => false;
+  bool inCarFreeZone(LatLng point) => zone;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

@@ -34,7 +34,9 @@ class DemoDirector {
   bool _iAmTheRestaurant(Order o) =>
       store.role == AppRole.restaurant && o.restaurantId == store.operatorRestaurantId;
 
-  bool _iAmTheCourier(Order o) => store.role == AppRole.courier && o.courierId == store.meId;
+  bool get _iRide => store.role == AppRole.courier && store.dispatcherFor == null;
+  bool _iAmTheCourier(Order o) => _iRide && o.courierId == store.meId;
+  bool _iAmTheDispatcher(Order o) => store.role == AppRole.courier && store.dispatcherFor == o.partnerId;
 
   /// True once the order has been in this step for the given seconds.
   bool _waited(String key, int seconds) {
@@ -54,6 +56,11 @@ class DemoDirector {
       }
       if (o.pickup && o.kitchen == KitchenState.ready && _waited('${o.id}/collect', 14)) store.handOver(o);
     }
+    if (o.courierState == CourierState.offered && o.courierId == null) {
+      final tries = o.declinedBy.length;
+      if (!_iAmTheDispatcher(o) && _waited('${o.id}/company/$tries', 3)) _decideForCompany(o);
+      return;
+    }
     if (o.courierId == null || _iAmTheCourier(o)) return;
     switch (o.courierState) {
       case CourierState.offered:
@@ -66,24 +73,25 @@ class DemoDirector {
     }
   }
 
+  /// The restaurant asks whoever is there first, or me if I am free.
   void _offerToBest(Order o) {
-    final me = store.me;
-    final canBeMe =
-        store.role == AppRole.courier &&
-        me.free &&
-        !o.declinedBy.contains(me.id) &&
-        (me.isPartner || me.restaurantId == o.restaurantId);
-    if (canBeMe) {
-      store.offer(o, me);
-      return;
-    }
-    final options = store
-        .courierOptions(o)
-        .where((c) => c.available && !c.declined && !(store.role == AppRole.courier && c.courier.id == me.id))
-        .toList();
+    final options = store.dispatchOptions(o).where((d) => d.hurdle == null).toList()
+      ..sort((a, b) => a.eta.compareTo(b.eta));
     if (options.isEmpty) return;
-    options.sort((a, b) => a.eta.compareTo(b.eta));
-    store.offer(o, options.first.courier);
+    final me = store.me;
+    final mine = _iRide && me.free ? options.where((d) => d.id == (me.partnerId ?? me.id)).firstOrNull : null;
+    _send(o, mine ?? options.first);
+  }
+
+  void _send(Order o, DispatchOption option) =>
+      option.partner == null ? store.offer(o, option.courier!) : store.request(o, option.partner!);
+
+  /// The partner company's dispatcher sends the nearest free driver, or me.
+  void _decideForCompany(Order o) {
+    final drivers = store.driversFor(o, o.partnerId!).where((d) => d.hurdle == null).toList();
+    if (drivers.isEmpty) return store.declineRequest(o);
+    final me = _iRide ? drivers.where((d) => d.id == store.meId).firstOrNull : null;
+    store.dispatch(o, (me ?? drivers.first).courier!);
   }
 
   /// New orders for the restaurant on screen, one at a time.
@@ -99,29 +107,48 @@ class DemoDirector {
 
   /// A free courier who is online gets the next job after a few seconds.
   void _keepJobsComing() {
+    final company = store.dispatcherFor;
+    if (company != null) return _keepRequestsComing(company);
     final me = store.me;
     final refused = store.orders.where((o) => o.declinedBy.contains(me.id)).length;
-    if (!me.free || !_waited('idle/${me.id}/${me.jobs}/$refused', 6)) return;
+    if (!me.free || !_waited('idle/${me.id}/${me.jobs}/$refused/${store.orders.length}', 6)) return;
     final open = store.orders.where(
       (o) =>
           o.needsCourier &&
           o.kitchen != KitchenState.waiting &&
-          !o.declinedBy.contains(me.id) &&
-          (me.isPartner || o.restaurantId == me.restaurantId),
+          store.dispatchOptions(o).any((d) => d.hurdle == null && d.id == (me.partnerId ?? me.id)) &&
+          !o.declinedBy.contains(me.id),
     );
     final Order job;
     if (open.isNotEmpty) {
       job = open.first;
     } else {
-      final near = store.restaurants.toList()
-        ..sort(
-          (a, b) => store
-              .metersBetween(me.position, a.position)
-              .compareTo(store.metersBetween(me.position, b.position)),
-        );
-      job = store.spawnOrder(me.isPartner ? near[store.orders.length % 4].id : me.restaurantId!);
+      final own = me.restaurantId;
+      job = store.spawnOrder(own ?? _nearby(me), vehicle: me.vehicle);
       store.accept(job, 6);
     }
-    store.offer(job, me);
+    final asked = store.dispatchOptions(job).where((d) => d.id == (me.partnerId ?? me.id) && d.hurdle == null);
+    if (asked.isNotEmpty) _send(job, asked.first);
+  }
+
+  /// One of the four nearest restaurants that the vehicle may reach.
+  String _nearby(Courier c) {
+    final near = store.restaurants.where((r) => store.isOpen(r.id) && !(c.vehicle.isMotor && r.carFreeZone)).toList()
+      ..sort(
+        (a, b) =>
+            store.metersBetween(c.position, a.position).compareTo(store.metersBetween(c.position, b.position)),
+      );
+    return near[store.orders.length % near.length.clamp(1, 4)].id;
+  }
+
+  /// A dispatcher always has a question on the table.
+  void _keepRequestsComing(String partnerId) {
+    if (store.requestsFor(partnerId).isNotEmpty || !_waited('desk/$partnerId/${store.orders.length}', 6)) return;
+    final driver = store.driversOf(partnerId).where((d) => d.free).firstOrNull;
+    if (driver == null) return;
+    final job = store.spawnOrder(_nearby(driver), vehicle: driver.vehicle);
+    store.accept(job, 8);
+    final asked = store.dispatchOptions(job).where((d) => d.id == partnerId && d.hurdle == null);
+    if (asked.isNotEmpty) _send(job, asked.first);
   }
 }

@@ -17,9 +17,10 @@ Future<void> openDemoSettings(BuildContext context) => showGSheet<void>(
       onSpeed: (value) => store.setDemoSpeed(value.toDouble()),
       lang: store.lang,
       onLang: (value) => store.update(() => store.lang = value),
-      onHideStrip: () {
+      stripVisible: store.stripVisible,
+      onStrip: (value) {
         Navigator.of(context).pop();
-        store.update(() => store.stripVisible = !store.stripVisible);
+        store.update(() => store.stripVisible = value);
       },
       onReset: () {
         Navigator.of(context).pop();
